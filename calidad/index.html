@@ -116,6 +116,26 @@ ol.pasos li{margin-bottom:6px}
 .aviso{background:#fff3c4;border-bottom:1px solid #ecd27a;color:#5a4000;font-size:14px;padding:10px 0}
 footer{margin-top:50px;background:#2a1747;color:#d9cdea;padding:26px 0;font-size:14px}
 footer b{color:#fff}
+
+/* Horizonte y política con dibujos */
+.ilu{--c:#5b2e91;--f:#efe7f8;display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;background:linear-gradient(180deg,var(--f) 0,#fff 90px);border:1px solid var(--linea);border-top:5px solid var(--c);border-radius:16px;padding:16px}
+.ilu .dib{width:84px;height:84px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.ilu .num{font-family:Georgia,serif;font-size:13px;color:var(--c);font-weight:700;letter-spacing:.1em;margin:2px 0 4px}
+.ilu .fr{font-family:Georgia,serif;font-size:19px;line-height:1.25;color:var(--tinta);font-weight:700;margin:0 0 8px}
+.ilu p{margin:0;color:#3a3348}
+.ilu .mas{font-size:15px;color:#4d4560}
+.obj6{display:grid;gap:12px}
+@media(min-width:680px){.obj6{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.obj6{grid-template-columns:repeat(3,1fr)}}
+.obj6 .tar{display:flex;gap:12px;align-items:flex-start;border-left:5px solid var(--c)}
+.obj6 .io{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.obj6 .io svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.obj6 b{display:block;font-size:16px;color:var(--c);margin-bottom:3px}
+.obj6 .n{font-family:Georgia,serif;font-size:13px;color:#8a8199;font-weight:700}
+.pol-v{display:grid;gap:14px;align-items:center;margin:0 0 18px}
+.pol-v blockquote.pol{margin:0}
+.pol-v .dib{width:110px;height:110px;margin:0 auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15))}
+@media(min-width:760px){.pol-v{grid-template-columns:130px 1fr}}
 </style>
 </head>
 <body>
@@ -138,14 +158,22 @@ footer b{color:#fff}
   <p class="eti">Horizonte institucional</p>
   <h2>Quiénes somos y hacia dónde vamos</h2>
   <div class="rej c2" style="margin-top:18px">
-    <div class="tar"><p class="num">MISIÓN</p><p>La Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga es una entidad de carácter oficial, basada en procesos que propician la formación integral de sus estudiantes, desarrollando competencias que les permitan realizar su proyecto de vida.</p></div>
-    <div class="tar"><p class="num">VISIÓN</p><p>En el año 2028 seremos una institución reconocida a nivel municipal por tener estudiantes con un alto desarrollo en sus competencias académicas, deportivas y culturales.</p></div>
+    <div class="ilu" style="--c:#5b2e91;--f:#efe7f8"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#5b2e91"/><path d="M20 66 L50 74 L80 66 L80 38 L50 46 L20 38 Z" fill="#fff"/><path d="M50 46 V74" stroke="#5b2e91" stroke-width="2.5"/>
+<path d="M27 47 L43 51 M27 55 L43 59 M57 51 L73 47 M57 59 L73 55" stroke="#c9b6e4" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M30 26 L50 18 L70 26 L50 34 Z" fill="#2a1747"/><path d="M38 29 V36 Q50 42 62 36 V29" fill="#2a1747"/><path d="M68 26 V36" stroke="#f2b705" stroke-width="2.5"/><circle cx="68" cy="38" r="2.6" fill="#f2b705"/></svg><div><p class="num">MISIÓN</p><p class="fr">Formamos personas para que realicen su proyecto de vida</p><p class="mas">La Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga es una entidad de carácter oficial, basada en procesos que propician la formación integral de sus estudiantes, desarrollando competencias que les permitan realizar su proyecto de vida.</p></div></div>
+    <div class="ilu" style="--c:#1e6fd9;--f:#e6f0fd"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1e6fd9"/><circle cx="70" cy="30" r="9" fill="#ffd54f"/><path d="M8 78 L38 40 L52 58 L62 46 L92 78 Z" fill="#fff"/><path d="M38 40 L46 50 L41 49 L38 54 L35 49 L30 50 Z" fill="#cfe3fb"/>
+<path d="M38 40 V22" stroke="#0f3d7a" stroke-width="2.5"/><path d="M38 22 H56 L52 27 L56 32 H38 Z" fill="#e53935"/><text x="47" y="30" font-size="7" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">2028</text></svg><div><p class="num">VISIÓN 2028</p><p class="fr">Ser reconocidos en Bucaramanga por estudiantes destacados</p><p class="mas">En el año 2028 seremos una institución reconocida a nivel municipal por tener estudiantes con un alto desarrollo en sus competencias académicas, deportivas y culturales.</p></div></div>
   </div>
   <h3 style="font-size:21px;margin:26px 0 12px">Valores institucionales</h3>
   <div class="rej c3">
-    <div class="tar"><h3>Liderazgo</h3><p>La capacidad del estudiante de tomar la iniciativa, gestionar, convocar, promover, incentivar, motivar y evaluar a un colectivo de personas, haciendo que este trabaje con entusiasmo en el logro de objetivos comunes.</p></div>
-    <div class="tar"><h3>Respeto</h3><p>La capacidad del estudiante de aceptar y tolerar la diferencia de género, raza, pensamiento, estatus social y demás características que hacen diferente y especial a cada compañero, docente y miembro de la institución.</p></div>
-    <div class="tar"><h3>Libertad con responsabilidad</h3><p>La capacidad del estudiante de obrar o no obrar a lo largo de su vida con base en los acuerdos y normas establecidos en una comunidad; por tanto, sus acciones lo hacen responsable de las consecuencias y los resultados.</p></div>
+    <div class="ilu" style="--c:#1e6fd9;--f:#e6f0fd"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1e6fd9"/><circle cx="50" cy="28" r="8" fill="#fff"/><path d="M38 58 Q38 40 50 40 Q62 40 62 58 Z" fill="#fff"/><path d="M60 40 V16" stroke="#fff" stroke-width="2.5"/><path d="M60 16 H74 L70 21 L74 26 H60 Z" fill="#ffd54f"/>
+<circle cx="26" cy="56" r="6" fill="#cfe3fb"/><path d="M17 78 Q17 64 26 64 Q35 64 35 78 Z" fill="#cfe3fb"/><circle cx="74" cy="56" r="6" fill="#cfe3fb"/><path d="M65 78 Q65 64 74 64 Q83 64 83 78 Z" fill="#cfe3fb"/>
+<path d="M36 70 L42 64 M64 70 L58 64" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><p class="num">LIDERAZGO</p><p class="fr">Tomo la iniciativa y motivo a los demás</p><p class="mas">La capacidad del estudiante de tomar la iniciativa, gestionar, convocar, promover, incentivar, motivar y evaluar a un colectivo de personas, haciendo que este trabaje con entusiasmo en el logro de objetivos comunes.</p></div></div>
+    <div class="ilu" style="--c:#2e9b52;--f:#e3f4e9"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#2e9b52"/><circle cx="30" cy="36" r="8" fill="#fff"/><path d="M18 70 Q18 50 30 50 Q42 50 42 70 Z" fill="#fff"/><circle cx="70" cy="36" r="8" fill="#ffe0b2"/><path d="M58 70 Q58 50 70 50 Q82 50 82 70 Z" fill="#ffe0b2"/>
+<path d="M50 80 C36 70 38 58 45 58 C48 58 50 61 50 61 C50 61 52 58 55 58 C62 58 64 70 50 80 Z" fill="#e53935"/></svg><div><p class="num">RESPETO</p><p class="fr">Acepto y valoro la diferencia</p><p class="mas">La capacidad del estudiante de aceptar y tolerar la diferencia de género, raza, pensamiento, estatus social y demás características que hacen diferente y especial a cada compañero, docente y miembro de la institución.</p></div></div>
+    <div class="ilu" style="--c:#e07a00;--f:#fdf0df"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#e07a00"/><path d="M22 58 C34 40 46 40 52 50 C60 34 74 28 86 30 C76 36 70 46 66 56 C60 70 44 74 30 66 Z" fill="#fff"/><path d="M52 50 C46 58 40 62 30 64" stroke="#ffcc80" stroke-width="2" fill="none"/>
+<circle cx="74" cy="38" r="2" fill="#e07a00"/><path d="M84 36 L92 37 L84 40 Z" fill="#ffd54f"/>
+<path d="M18 76 Q34 70 50 76 T82 76" stroke="#ffe0b2" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div><p class="num">LIBERTAD CON RESPONSABILIDAD</p><p class="fr">Decido y respondo por mis actos</p><p class="mas">La capacidad del estudiante de obrar o no obrar a lo largo de su vida con base en los acuerdos y normas establecidos en una comunidad; por tanto, sus acciones lo hacen responsable de las consecuencias y los resultados.</p></div></div>
   </div>
   <details style="margin-top:18px"><summary><b>Reseña histórica</b></summary><div class="det"><ul class="hist">
     <li><b>1991.</b> Llegan los primeros habitantes a la urbanización Estoraques.</li>
@@ -162,17 +190,19 @@ footer b{color:#fff}
 <section id="politica"><div class="ancho">
   <p class="eti">Política y objetivos</p>
   <h2>Nuestro compromiso con la calidad</h2>
-  <blockquote class="pol">La Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga, entidad de carácter oficial prestadora de servicios educativos en los niveles de preescolar, básica y media, se compromete a fomentar la formación integral de sus estudiantes, contando con personal competente y los recursos adecuados que permitan alcanzar la satisfacción del cliente y la mejora continua de los procesos.</blockquote>
-  <div class="tar" style="margin-bottom:6px"><p class="num">ALCANCE DEL SISTEMA</p><p>Diseño y prestación del servicio educativo formal para los niveles de preescolar, básica primaria, básica secundaria y media.</p></div>
+  <div class="pol-v"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#5b2e91"/><path d="M50 16 L78 26 V48 C78 66 66 78 50 84 C34 78 22 66 22 48 V26 Z" fill="#fff"/><path d="M50 24 L70 31 V48 C70 61 62 70 50 75 Z" fill="#efe7f8"/>
+<path d="M37 50 L46 59 L64 40" stroke="#2e9b52" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><blockquote class="pol">La Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga, entidad de carácter oficial prestadora de servicios educativos en los niveles de preescolar, básica y media, se compromete a fomentar la formación integral de sus estudiantes, contando con personal competente y los recursos adecuados que permitan alcanzar la satisfacción del cliente y la mejora continua de los procesos.</blockquote></div>
+  <div style="margin-bottom:6px"><div class="ilu" style="--c:#00897b;--f:#dff3f1"><svg class="dib" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#00897b"/><path d="M20 46 L50 26 L80 46 Z" fill="#fff"/><rect x="26" y="46" width="48" height="32" fill="#fff"/><rect x="44" y="60" width="12" height="18" fill="#00897b"/>
+<rect x="31" y="52" width="8" height="8" fill="#b2dfdb"/><rect x="61" y="52" width="8" height="8" fill="#b2dfdb"/><path d="M50 26 V14" stroke="#fff" stroke-width="2"/><path d="M50 14 H60 L57 17 L60 20 H50 Z" fill="#ffd54f"/></svg><div><p class="num">ALCANCE DEL SISTEMA</p><p class="fr">Preescolar, básica y media</p><p class="mas">Diseño y prestación del servicio educativo formal para los niveles de preescolar, básica primaria, básica secundaria y media.</p></div></div></div>
   <h3 style="font-size:21px;margin:24px 0 12px">Objetivos de calidad</h3>
-  <div class="tar"><ol class="pasos">
-    <li>Desarrollar el liderazgo potenciando las habilidades sociales en beneficio de su comunidad.</li>
-    <li>Contribuir a la formación integral de los estudiantes desarrollando el pensamiento crítico y la participación social para el fortalecimiento de los valores.</li>
-    <li>Fortalecer las competencias del personal docente, administrativo y de servicios generales para asegurar un óptimo desempeño laboral.</li>
-    <li>Apoyar los procesos con los recursos necesarios, dándole cumplimiento a la ejecución presupuestal.</li>
-    <li>Mantener la satisfacción del cliente detectando las oportunidades de mejora.</li>
-    <li>Encaminarse a la mejora continua de los procesos respondiendo a las expectativas de la comunidad en general.</li>
-  </ol></div>
+  <div class="obj6">
+    <div class="tar" style="--c:#1e6fd9"><span class="io" style="background:#1e6fd9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2h3l6 5V6L6 11z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><div><span class="n">1</span><b>Liderazgo</b><p>Desarrollar el liderazgo potenciando las habilidades sociales en beneficio de su comunidad.</p></div></div>
+    <div class="tar" style="--c:#2e9b52"><span class="io" style="background:#2e9b52"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><div><span class="n">2</span><b>Formación integral</b><p>Contribuir a la formación integral de los estudiantes desarrollando el pensamiento crítico y la participación social para el fortalecimiento de los valores.</p></div></div>
+    <div class="tar" style="--c:#5b2e91"><span class="io" style="background:#5b2e91"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/><path d="M17 4l2 2 3-3"/></svg></span><div><span class="n">3</span><b>Personal competente</b><p>Fortalecer las competencias del personal docente, administrativo y de servicios generales para asegurar un óptimo desempeño laboral.</p></div></div>
+    <div class="tar" style="--c:#e07a00"><span class="io" style="background:#e07a00"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 7V4h8v3"/></svg></span><div><span class="n">4</span><b>Recursos</b><p>Apoyar los procesos con los recursos necesarios, dándole cumplimiento a la ejecución presupuestal.</p></div></div>
+    <div class="tar" style="--c:#d33a2c"><span class="io" style="background:#d33a2c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></span><div><span class="n">5</span><b>Satisfacción</b><p>Mantener la satisfacción del cliente detectando las oportunidades de mejora.</p></div></div>
+    <div class="tar" style="--c:#00897b"><span class="io" style="background:#00897b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></span><div><span class="n">6</span><b>Mejora continua</b><p>Encaminarse a la mejora continua de los procesos respondiendo a las expectativas de la comunidad en general.</p></div></div>
+  </div>
   <h3 style="font-size:21px;margin:30px 0 6px">Así empezó la ruta de la calidad</h3>
   <p class="intro">Entre 2019 y 2021 el camino hacia una cultura de calidad se planteó en tres etapas, como la transformación del gusano de seda en mariposa.</p>
   <div class="ruta" id="ruta"></div>
