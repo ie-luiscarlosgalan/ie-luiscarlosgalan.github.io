@@ -344,7 +344,7 @@ $('d-ver').addEventListener('click', async () => {
 ajustar();
 
 /* Cada quien ve solo su entrada: padres en el enlace normal, coordinación con #coordinacion y docentes con #docentes. */
-function modo() { return location.hash === '#coordinacion' ? 'coord' : location.hash === '#docentes' ? 'doc' : 'fam'; }
+function modo() { return location.hash === '#coordinacion' ? 'coord' : location.hash.indexOf('#docentes') === 0 ? 'doc' : 'fam'; }
 function aplicarModo() {
   const m = modo();
   document.querySelectorAll('#v-inicio [data-modo]').forEach(b => { b.style.display = b.dataset.modo === m ? '' : 'none'; });
@@ -352,6 +352,17 @@ function aplicarModo() {
 }
 window.addEventListener('hashchange', aplicarModo);
 aplicarModo();
+/* Desde el asistente de docentes la clave llega en el enlace (#docentes-clave): se entra sin escribirla. */
+(function () {
+  const m = /^#docentes-(.+)$/.exec(location.hash);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + '#docentes');
+  $('d-clave').value = decodeURIComponent(m[1]);
+  $('d-clave').style.display = 'none';
+  const lab = document.querySelector('label[for="d-clave"]'); if (lab) lab.style.display = 'none';
+  $('d-ver').style.display = 'none';
+  $('d-ver').click();
+})();
 </script>
 </body>
 </html>
