@@ -346,7 +346,7 @@ $('bus').addEventListener('input', pintarFor); pintarFor();
     if (!e.isIntersecting) return;
     L.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
     const on = L.find(a => a.classList.contains('on'));
-    if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    if (on) { const box = on.parentElement; box.scrollTo({ left: on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' }); }
   }), { rootMargin: '-45% 0px -50% 0px' });
   S.forEach(s => io.observe(s));
 })();
