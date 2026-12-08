@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Gestión de Calidad · I.E. Luis Carlos Galán Sarmiento</title>
+<meta name="description" content="Sistema de Gestión de Calidad de la Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga: horizonte institucional, política de calidad, mapa de procesos, indicadores y formatos.">
+<style>
+:root{--tinta:#1d1530;--morado:#5b2e91;--morado2:#7a4bb5;--lila:#efe7f8;--papel:#faf8f5;--linea:#e6e0ea;--gris:#5d566b;--est:#d9650a;--mis:#18834a;--apo:#b88a00;--est2:#fdf1e6;--mis2:#e8f6ee;--apo2:#fdf6dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+a{color:var(--morado)}
+.ancho{max-width:1040px;margin:0 auto;padding:0 18px}
+header.hero{background:linear-gradient(160deg,#2a1747 0%,#5b2e91 60%,#7a4bb5 100%);color:#fff;padding:44px 0 56px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .sobre{letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;opacity:.85;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,6.2vw,50px);max-width:16ch}
+.hero p.baj{max-width:56ch;margin:16px 0 0;font-size:17px;opacity:.93}
+.lema{display:inline-block;margin-top:22px;padding:7px 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-weight:600;letter-spacing:.05em;font-size:14px}
+nav.ir{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+nav.ir .ancho{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+nav.ir a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--gris);padding:7px 13px;border-radius:999px}
+nav.ir a:hover,nav.ir a:focus{background:var(--lila);color:var(--morado)}
+section{padding:46px 0 8px}
+.eti{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--morado);font-weight:700;margin:0 0 6px}
+h2{font-size:clamp(25px,4.6vw,34px);margin-bottom:10px}
+p.intro{color:var(--gris);max-width:68ch;margin:0 0 22px}
+.rej{display:grid;gap:14px}
+@media(min-width:760px){.rej.c2{grid-template-columns:1fr 1fr}.rej.c3{grid-template-columns:repeat(3,1fr)}}
+.tar{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px 18px 16px}
+.tar h3{font-size:19px;margin-bottom:8px}
+.tar p{margin:0;color:#3a3348}
+.tar .num{font-family:Georgia,serif;font-size:13px;color:var(--morado);font-weight:700;letter-spacing:.08em}
+blockquote.pol{margin:0 0 18px;background:#fff;border-left:5px solid var(--morado);border-radius:0 14px 14px 0;padding:20px 20px 20px 22px;font-family:Georgia,serif;font-size:clamp(17px,2.6vw,20px);line-height:1.5}
+.obj{display:grid;gap:12px}
+@media(min-width:760px){.obj{grid-template-columns:repeat(3,1fr)}}
+.obj .tar{border-top:4px solid var(--c)}
+.obj h3{font-size:16px;color:var(--c);font-family:inherit;text-transform:uppercase;letter-spacing:.06em}
+.obj ul{margin:8px 0 0;padding-left:18px}
+.ruta{display:grid;gap:12px;counter-reset:r}
+@media(min-width:760px){.ruta{grid-template-columns:repeat(3,1fr)}}
+.ruta .tar{position:relative;padding-top:20px}
+.ruta .an{font-family:Georgia,serif;font-size:30px;color:var(--morado);line-height:1}
+.ruta .et{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--gris);margin:2px 0 10px}
+.ruta small{display:block;margin-top:10px;color:var(--gris)}
+.flujo{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.flujo i{flex:1;height:2px;background:linear-gradient(90deg,var(--linea),var(--morado2))}
+.macro{border-radius:16px;border:1px solid var(--linea);background:#fff;margin-bottom:16px;overflow:hidden}
+.macro>header{background:var(--c2);padding:14px 18px;border-bottom:1px solid var(--linea);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.macro>header h3{font-size:22px;color:var(--c)}
+.macro>header span{font-size:14px;color:var(--gris)}
+.macro .cuerpo{padding:14px 18px 6px}
+.grupo{margin-bottom:14px}
+.grupo h4{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+details{border:1px solid var(--linea);border-radius:11px;margin-bottom:8px;background:#fff}
+summary{cursor:pointer;list-style:none;padding:11px 38px 11px 14px;position:relative;display:flex;gap:10px;align-items:baseline;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:14px;top:9px;font-size:20px;color:var(--morado);font-weight:400}
+details[open]>summary:after{content:"–"}
+summary:focus-visible{outline:2px solid var(--morado);outline-offset:2px;border-radius:11px}
+.cod{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--c,var(--morado));background:var(--c2,var(--lila));padding:2px 7px;border-radius:6px;white-space:nowrap;flex:none}
+summary b{font-weight:600}
+.det{padding:2px 14px 14px;font-size:15px;color:#3a3348}
+.det dl{margin:0}
+.det dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);font-weight:700;margin-top:10px}
+.det dd{margin:2px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:12.5px;background:var(--lila);color:var(--morado);padding:3px 9px;border-radius:999px;font-weight:600}
+.car{background:var(--c2);border-color:transparent}
+.car summary b{color:var(--c)}
+.dos{display:grid;gap:4px 22px}
+@media(min-width:680px){.dos{grid-template-columns:1fr 1fr}}
+.det ul{margin:4px 0 0;padding-left:18px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filtros button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--linea);background:#fff;color:var(--gris);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.filtros button[aria-pressed=true]{background:var(--morado);border-color:var(--morado);color:#fff}
+.ind{display:grid;gap:10px}
+@media(min-width:760px){.ind{grid-template-columns:1fr 1fr}}
+.ind .tar{border-left:4px solid var(--c);padding:14px 16px}
+.ind .pr{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:700}
+.ind h3{font-family:inherit;font-size:16px;margin:3px 0 6px}
+.ind .fo{font-size:14px;color:var(--gris);margin:0 0 10px}
+.ind .me{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px}
+.ind .me b{font-size:17px;font-family:Georgia,serif;margin-right:3px}
+input.bus{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--linea);border-radius:11px;margin:0 0 14px;background:#fff}
+input.bus:focus{outline:2px solid var(--morado);border-color:transparent}
+.fgru{margin-bottom:18px}
+.fgru h3{font-family:inherit;font-size:15px;margin:0 0 8px;color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
+.flis{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+@media(min-width:760px){.flis{grid-template-columns:1fr 1fr}}
+.flis li{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:9px 12px;display:flex;gap:10px;align-items:baseline;font-size:15px}
+.flis a,.flis em{font-weight:600;margin-left:auto;white-space:nowrap;font-size:13.5px}.flis em{font-style:normal;font-weight:400;color:var(--gris)}
+.vacio{color:var(--gris);display:none}
+.phva{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:760px){.phva{grid-template-columns:repeat(4,1fr)}}
+.phva .tar{text-align:center;padding:18px 12px}
+.phva .le{width:52px;height:52px;border-radius:50%;background:var(--morado);color:#fff;font-family:Georgia,serif;font-size:26px;display:grid;place-items:center;margin:0 auto 10px}
+.phva h3{font-size:17px;margin-bottom:4px}
+.phva p{font-size:14px;color:var(--gris)}
+ol.pasos{margin:0;padding-left:20px}
+ol.pasos li{margin-bottom:6px}
+.norm{columns:1;margin:0;padding-left:18px}
+@media(min-width:760px){.norm{columns:2;column-gap:36px}}
+.norm li{margin-bottom:6px;break-inside:avoid}
+.hist{margin:8px 0 0;padding-left:18px}.hist li{margin-bottom:7px}.fr{margin:0}.fr dt{font-weight:700;margin-top:9px}.fr dd{margin:1px 0 0;color:#3a3348}
+.norm1{margin:6px 0 0;padding-left:18px}.norm1 li{margin-bottom:6px}
+.rev{display:inline-block;font:700 11px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#fff3c4;color:#7a5600;border:1px solid #ecd27a;padding:4px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.aviso{background:#fff3c4;border-bottom:1px solid #ecd27a;color:#5a4000;font-size:14px;padding:10px 0}
+footer{margin-top:50px;background:#2a1747;color:#d9cdea;padding:26px 0;font-size:14px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ancho">
+    <p class="sobre">Institución Educativa Luis Carlos Galán Sarmiento · Bucaramanga</p>
+    <h1>Sistema de Gestión de Calidad</h1>
+    <p class="baj">Así nos organizamos para prestar un buen servicio educativo: qué nos proponemos, cómo trabajamos, cómo nos medimos y cómo mejoramos.</p>
+    <span class="lema">Líderes con garra</span>
+  </div>
+</header>
+<nav class="ir" aria-label="Secciones"><div class="ancho">
+  <a href="#horizonte">Horizonte</a><a href="#politica">Política y objetivos</a><a href="#procesos">Procesos</a><a href="#indicadores">Indicadores</a><a href="#formatos">Formatos</a><a href="#mejora">Mejora continua</a><a href="#normas">Marco normativo</a>
+</div></nav>
+
+<main>
+<section id="horizonte"><div class="ancho">
+  <p class="eti">Horizonte institucional</p>
+  <h2>Quiénes somos y hacia dónde vamos</h2>
+  <div class="rej c2" style="margin-top:18px">
+    <div class="tar"><p class="num">MISIÓN</p><p>La Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga es una entidad de carácter oficial, basada en procesos que propician la formación integral de sus estudiantes, desarrollando competencias que les permitan realizar su proyecto de vida.</p></div>
+    <div class="tar"><p class="num">VISIÓN</p><p>En el año 2028 seremos una institución reconocida a nivel municipal por tener estudiantes con un alto desarrollo en sus competencias académicas, deportivas y culturales.</p></div>
+  </div>
+  <h3 style="font-size:21px;margin:26px 0 12px">Valores institucionales</h3>
+  <div class="rej c3">
+    <div class="tar"><h3>Liderazgo</h3><p>La capacidad del estudiante de tomar la iniciativa, gestionar, convocar, promover, incentivar, motivar y evaluar a un colectivo de personas, haciendo que este trabaje con entusiasmo en el logro de objetivos comunes.</p></div>
+    <div class="tar"><h3>Respeto</h3><p>La capacidad del estudiante de aceptar y tolerar la diferencia de género, raza, pensamiento, estatus social y demás características que hacen diferente y especial a cada compañero, docente y miembro de la institución.</p></div>
+    <div class="tar"><h3>Libertad con responsabilidad</h3><p>La capacidad del estudiante de obrar o no obrar a lo largo de su vida con base en los acuerdos y normas establecidos en una comunidad; por tanto, sus acciones lo hacen responsable de las consecuencias y los resultados.</p></div>
+  </div>
+  <details style="margin-top:18px"><summary><b>Reseña histórica</b></summary><div class="det"><ul class="hist">
+    <li><b>1991.</b> Llegan los primeros habitantes a la urbanización Estoraques.</li>
+    <li><b>1992.</b> Se organiza la primera junta de acción comunal y empiezan las gestiones para nombrar docentes y construir la escuela.</li>
+    <li><b>1993.</b> Inician las clases con cuatro docentes y 102 estudiantes, en dos casas en arriendo. El Concejo Municipal autoriza la concentración escolar y le da el nombre de Luis Carlos Galán Sarmiento.</li>
+    <li><b>1994.</b> Se completa el ciclo de preescolar a quinto de primaria y el 18 de agosto se inaugura la planta física actual.</li>
+    <li>La Secretaría de Educación de Bucaramanga la eleva a institución educativa con la Resolución 0226 del 21 de febrero y empieza, de manera gradual, el bachillerato.</li>
+    <li><b>2008.</b> Empieza la educación media con el grado décimo y se gradúa la primera promoción de bachilleres del programa de educación para adultos.</li>
+    <li><b>2009.</b> Primera promoción de bachilleres. Empieza la integración con el SENA.</li>
+    <li><b>2015.</b> Se inicia el proceso de certificación en calidad.</li>
+  </ul></div></details>
+</div></section>
+
+<section id="politica"><div class="ancho">
+  <p class="eti">Política y objetivos</p>
+  <h2>Nuestro compromiso con la calidad</h2>
+  <blockquote class="pol">La Institución Educativa Luis Carlos Galán Sarmiento de Bucaramanga, entidad de carácter oficial prestadora de servicios educativos en los niveles de preescolar, básica y media, se compromete a fomentar la formación integral de sus estudiantes, contando con personal competente y los recursos adecuados que permitan alcanzar la satisfacción del cliente y la mejora continua de los procesos.</blockquote>
+  <div class="tar" style="margin-bottom:6px"><p class="num">ALCANCE DEL SISTEMA</p><p>Diseño y prestación del servicio educativo formal para los niveles de preescolar, básica primaria, básica secundaria y media.</p></div>
+  <h3 style="font-size:21px;margin:24px 0 12px">Objetivos de calidad</h3>
+  <div class="tar"><ol class="pasos">
+    <li>Desarrollar el liderazgo potenciando las habilidades sociales en beneficio de su comunidad.</li>
+    <li>Contribuir a la formación integral de los estudiantes desarrollando el pensamiento crítico y la participación social para el fortalecimiento de los valores.</li>
+    <li>Fortalecer las competencias del personal docente, administrativo y de servicios generales para asegurar un óptimo desempeño laboral.</li>
+    <li>Apoyar los procesos con los recursos necesarios, dándole cumplimiento a la ejecución presupuestal.</li>
+    <li>Mantener la satisfacción del cliente detectando las oportunidades de mejora.</li>
+    <li>Encaminarse a la mejora continua de los procesos respondiendo a las expectativas de la comunidad en general.</li>
+  </ol></div>
+  <h3 style="font-size:21px;margin:30px 0 6px">Así empezó la ruta de la calidad</h3>
+  <p class="intro">Entre 2019 y 2021 el camino hacia una cultura de calidad se planteó en tres etapas, como la transformación del gusano de seda en mariposa.</p>
+  <div class="ruta" id="ruta"></div>
+</div></section>
+
+<section id="procesos"><div class="ancho">
+  <p class="eti">Mapa de procesos</p>
+  <h2>Cómo trabajamos</h2>
+  <p class="intro">El sistema parte de los requisitos de la comunidad educativa y busca su satisfacción. Lo componen tres grupos de procesos y 25 procedimientos. Toque un procedimiento para ver su objetivo, su alcance, su responsable y sus formatos.</p>
+  <div class="flujo"><span>Requisitos</span><i></i><span>Satisfacción</span></div>
+  <div id="mapa"></div>
+</div></section>
+
+<section id="indicadores"><div class="ancho">
+  <p class="eti">Tablero de indicadores</p>
+  <h2>Cómo nos medimos</h2>
+  <p class="intro">Cada procedimiento tiene un indicador con su fórmula, la meta, el nivel mínimo de aceptación y la frecuencia con que se mide.</p>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar indicadores"></div>
+  <div class="ind" id="ind"></div>
+</div></section>
+
+<section id="formatos"><div class="ancho">
+  <p class="eti">Formatos</p>
+  <h2>Listado de formatos del sistema</h2>
+  <p class="intro">Cada formato tiene un código: las tres primeras letras indican el proceso y FO significa formato. Los formatos se pueden descargar para diligenciarlos.</p>
+  <input class="bus" id="bus" type="search" placeholder="Buscar formato o código" aria-label="Buscar formato">
+  <div id="for"></div>
+  <p class="vacio" id="vacio">No hay formatos con ese nombre o código.</p>
+</div></section>
+
+<section id="mejora"><div class="ancho">
+  <p class="eti">Mejora continua</p>
+  <h2>Cómo mejoramos</h2>
+  <p class="intro">Todos los procedimientos siguen el ciclo PHVA: planear, hacer, verificar y actuar.</p>
+  <div class="phva">
+    <div class="tar"><div class="le">P</div><h3>Planear</h3><p>Se definen objetivos, actividades, responsables y fechas.</p></div>
+    <div class="tar"><div class="le">H</div><h3>Hacer</h3><p>Se ejecuta lo planeado y se dejan los registros.</p></div>
+    <div class="tar"><div class="le">V</div><h3>Verificar</h3><p>Se revisan los resultados frente a las metas.</p></div>
+    <div class="tar"><div class="le">A</div><h3>Actuar</h3><p>Se corrige y se toman acciones de mejora.</p></div>
+  </div>
+  <div class="rej c2" style="margin-top:16px">
+    <div class="tar"><h3>Auditorías internas</h3>
+      <ol class="pasos">
+        <li>En la primera semana institucional se elabora el programa anual de auditorías y se presenta al rector para su aprobación.</li>
+        <li>Un mes antes se escoge el equipo auditor y se elabora el plan; los auditados lo conocen con dos semanas de anticipación.</li>
+        <li>El equipo auditor realiza la auditoría con la lista de verificación.</li>
+        <li>El auditor líder entrega el informe de auditoría.</li>
+        <li>Los hallazgos se convierten en acciones de mejora, con seguimiento.</li>
+      </ol></div>
+    <div class="tar"><h3>Autoevaluación y plan de mejoramiento</h3><p style="margin-bottom:10px">Cada año la institución se autoevalúa en sus áreas de gestión con la Guía 34 del Ministerio de Educación Nacional. De ahí salen el plan de mejoramiento institucional y el plan operativo anual.</p>
+      <h3 style="margin-top:14px">Quejas, reclamos, sugerencias y felicitaciones</h3><p>Toda solicitud de la comunidad educativa se recibe, se analiza y se responde. Las que muestran una falla del servicio generan una acción de mejora.</p></div>
+  </div>
+  <h3 style="font-size:21px;margin:30px 0 6px">Comité de calidad</h3>
+  <p class="intro">Lidera los procesos de gestión de la calidad en la institución para garantizar la prestación de un servicio óptimo. Lo dirige el rector y lo integran la coordinación de calidad, la coordinación y docentes de apoyo y seguimiento.</p>
+  <div class="rej c2">
+    <div class="tar"><h3>Funciones generales</h3><ol class="pasos">
+      <li>Definir, liderar y acompañar el proyecto de mejoramiento de la calidad del servicio educativo.</li>
+      <li>Comunicar oportunamente a la comunidad educativa los planes, procesos y avances.</li>
+      <li>Planificar y ejecutar las actividades necesarias para cumplir los objetivos y metas de calidad.</li>
+      <li>Hacer monitoreo y evaluación de las actividades y metas del proceso de mejoramiento.</li>
+      <li>Sistematizar las experiencias y evidencias del proceso de mejoramiento.</li>
+      <li>Representar a la institución en los procesos de calidad ante las instancias gubernamentales y las organizaciones asesoras.</li>
+    </ol></div>
+    <div class="tar"><h3>Frentes de trabajo</h3><dl class="fr">
+      <dt>Dirección</dt><dd>Establece las políticas de calidad y propicia tiempos y espacios para desarrollar los planes.</dd>
+      <dt>Coordinación</dt><dd>Armoniza las actividades, promueve la cultura de la planeación y diseña los planes de mejoramiento.</dd>
+      <dt>5S</dt><dd>Capacita y asesora en la aplicación de las 5S y promueve las jornadas de orden y aseo.</dd>
+      <dt>Evaluación y control</dt><dd>Evalúa las actividades, audita los procesos y hace seguimiento a los indicadores.</dd>
+      <dt>Comunicaciones</dt><dd>Da a conocer las actividades del sistema y publica los cronogramas de trabajo.</dd>
+    </dl></div>
+  </div>
+</div></section>
+
+<section id="normas"><div class="ancho">
+  <p class="eti">Marco normativo</p>
+  <h2>Normas en las que se apoya el sistema</h2>
+  <p class="intro">El sistema se documentó en 2014 con la norma técnica de calidad en la gestión pública NTC GP 1000:2009. Esa norma dejó de ser la base legal con el Decreto 1499 de 2017, que integró los sistemas de gestión del Estado en el Modelo Integrado de Planeación y Gestión (MIPG). Los colegios oficiales lo aplican de la mano de su secretaría de educación.</p>
+  <div class="rej c2">
+    <div class="tar"><h3>Gestión y calidad</h3><ul class="norm1">
+      <li>Decreto 1499 de 2017, Modelo Integrado de Planeación y Gestión (MIPG)</li>
+      <li>Guía 34 del Ministerio de Educación Nacional, ruta de mejoramiento institucional (actualizada en 2026)</li>
+      <li>NTC-ISO 9001:2015, sistemas de gestión de la calidad (referente voluntario)</li>
+      <li>NTC-ISO 21001, sistemas de gestión para organizaciones educativas (referente voluntario)</li>
+      <li>Ley 87 de 1993, control interno</li>
+      <li>Ley 1712 de 2014, transparencia y acceso a la información pública</li>
+    </ul></div>
+    <div class="tar"><h3>Educación</h3><ul class="norm1">
+      <li>Constitución Política de Colombia, artículos 20 y 67</li>
+      <li>Ley 115 de 1994, Ley General de Educación</li>
+      <li>Ley 715 de 2001</li>
+      <li>Ley 1098 de 2006, Código de la Infancia y la Adolescencia</li>
+      <li>Decreto 1075 de 2015, Decreto Único Reglamentario del Sector Educación</li>
+      <li>Decreto 1860 de 1994 y Decreto 1290 de 2009, hoy compilados en el Decreto 1075</li>
+      <li>Decreto 1278 de 2002, estatuto de profesionalización docente</li>
+      <li>Proyecto Educativo Institucional y Manual de Convivencia</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="ancho"><b>Institución Educativa Luis Carlos Galán Sarmiento</b> · Bucaramanga, Santander<br>Sistema de Gestión de Calidad · <a href="https://luiscarlosgalansarmientobga.edu.co/" style="color:#d9cdea">luiscarlosgalansarmientobga.edu.co</a></div></footer>
+
+<script>
+const D = {"red":[{"k":"est","n":"Estratégicos","g":[{"n":"Gestión de calidad","p":[{"c":"PGC-PR-01","t":"Elaboración y control de documentos","o":"Unificar la forma como se elaboraran los documentos en todos los procedimiento del SGC","a":"Este procedimiento aplica a todos los documentos que genere el SGC","r":"Representante de la Dirección","f":["PGC-FO-01","PGC-FO-03","PGC-FO-07","PGC-FO-08"]},{"c":"PGC-PR-02","t":"Control de registros","o":"Asegurar el control de los registros del sistema de gestión de calidad y con ello garantizar que permanezca debidamente en el lugar de almacenamiento, legible, el tiempo de retención definido para cada registro y que se cumpla con la disposición final.","a":"Este procedimiento aplica para el control de todos los registros del sistema de gestión de calidad de la institución.","r":"Representante de la Dirección","f":["PGC-FO-01","PGC-FO-09"]},{"c":"PGC-PR-03","t":"Auditoría interna","o":"Definir las pautas para la planeación y ejecución de las auditorías internas del Sistema de Gestión de Calidad de la Institución.","a":"Planeación y ejecución de las auditorías internas de calidad, elaboración del informe final de auditoría.","r":"Representante de la Dirección","f":["PGC-FO-01","PGC-FO-04","PGC-FO-05","PGC-FO-06","PGC-FO-10","PGC-FO-11"]},{"c":"PGC-PR-04","t":"Quejas, reclamos, sugerencias y felicitaciones","o":"Determinar el procedimiento para el manejo y análisis de quejas, reclamos, sugerencias o manifestaciones de satisfacción en la institución educativa.","a":"Este Procedimiento inicia con la recepción de quejas, reclamos, sugerencias o manifestaciones de satisfacción y termina con la respuesta a La comunidad educativa.","r":"Representante de la Dirección","f":["PGC-FO-01","PGD-FO-04"]},{"c":"PGC-PR-05","t":"Acciones preventivas, correctivas y de mejora","o":"Establecer el procedimiento para identificar, implementar y hacer seguimiento a las acciones preventivas y correctivas en la institución","a":"Identificación de No Conformidades, Análisis de Causas, Planes de Mejoramiento y Seguimiento de las acciones.","r":"Representante de la Dirección","f":["PGC-FO-01"]}]},{"n":"Gestión directiva","p":[{"c":"PGD-PR-01","t":"Direccionamiento estratégico","o":"Establecer los lineamientos que orientan la acción institucional en todos y cada uno de los procesos.","a":"Planteamiento estratégico: misión, visión, valores institucionales (principios), metas, conocimiento y apropiación del direccionamiento.","r":"Rector","f":["PGD-FO-10"]},{"c":"PGD-PR-02","t":"Comunicación","o":"Dar sentido, reconocimiento y legitimidad a las acciones institucionales.","a":"Este proceso aplica para establecer los Mecanismos de comunicación interna y externa de la Institución.","r":"Directivos","f":["PGD-FO-02","PGD-FO-03","PGD-FO-04","PGD-FO-05","PGD-FO-07","PGD-FO-08","PGD-FO-09"]},{"c":"PGD-PR-03","t":"Revisión del PEI","o":"Establecer la metodología para la actualización del PEI, partiendo del horizonte institucional y enlazando diferentes componentes que permiten el desarrollo institucional","a":"Planteamiento estratégico: Inicia con el diagnóstico de la necesidad de actualización hasta la publicación del documento vigente.","r":"Rector","f":["PAC-FO-14","PGD-FO-08","PGD-FO-09","PGD-FO-10","PGD-FO-13"]},{"c":"PGD-PR-04","t":"Gobierno escolar","o":"Definir las acciones que la institución debe desarrollar para el establecimiento del gobierno escolar, para el cumplimiento de sus metas a largo, mediano y corto plazo.","a":"Planeación estratégica: Inicia con la identificación de los pertenecientes a las instancias de Gobierno Escolar y finaliza con la evaluación de gestión y la socialización de la gestión realizada.","r":"Rector","f":["PCU-FO-06","PGD-FO-06","PGD-FO-10"]}]}]},{"k":"mis","n":"Misionales","g":[{"n":"Matrícula","p":[{"c":"PMT-PR-01","t":"Matrícula","o":"Apoyar a la Gestión Académica en los procesos de matrícula, boletines y carpetas de los estudiantes para lograr un buen funcionamiento de la institución","a":"Este procedimiento aplica para Matrículas, Archivo académico y boletines de Calificaciones.","r":"Secretaria Académica","f":["PGC-FO-01","PMT-FO-01","PMT-FO-02","PMT-FO-03","PMT-FO-04"]}]},{"n":"Gestión curricular","p":[{"c":"PCU-PR-01","t":"Diseño curricular","o":"Establecer y aplicar la metodología del diseño curricular que permita realizar el proceso de Formación Integral en el estudiante de la Institución Educativa.","a":"Plan de estudios Sistema Institucional de Evaluación","r":"Docentes","f":["PCU-FO-01","PCU-FO-02","PCU-FO-03","PCU-FO-04","PCU-FO-05","PCU-FO-06","PCU-FO-09","PGC-FO-01"]}]},{"n":"Académico","p":[{"c":"PAC-PR-01","t":"Gestión de aula","o":"Concretar los actos de enseñanza y aprendizaje en el aula de clase.","a":"Relación y estilo pedagógico, planeación de clases y evaluación en el aula.","r":"Docentes","f":["PAC-FO-01","PAC-FO-02","PAC-FO-03","PAC-FO-04","PAC-FO-05","PGC-FO-01"]},{"c":"PAC-PR-02","t":"Observador"},{"c":"PAC-PR-03","t":"Gestión de proyectos","o":"Determinar los criterios para el desarrollo, el seguimiento, la verificación y la evaluación de los Proyectos Pedagógicos de la Institución.","a":"Inicia con la elaboración del Plan de Asignatura y finaliza con la validación de la prestación del Servicio Educativo","r":"Rector","f":["PAC-FO-14","PGD-FO-10"]},{"c":"PAC-PR-04","t":"Inclusión","o":"Establecer la ruta académica para la atención educativa a la población con discapacidad y/o necesidades educativas especiales.","a":"Este procedimiento aplica para Matrículas, diseño curricular, Archivo académico y boletines de Calificaciones.","r":"Secretaria Académica","f":["PAC-FO-01","PAC-FO-03","PAC-FO-10","PBE-FO-02","PCU-FO-01","PCU-FO-03","PGD-FO-02","PGD-FO-06","PGD-FO-08","PGD-FO-10","PMT-FO-01","PMT-FO-03"]},{"c":"PAC-PR-05","t":"Manual de convivencia","o":"Establecer los pasos para llevar a cabo la actualización y socialización del manual de convivencia en la comunidad educativa.","a":"Inicia con la socialización del manual de convivencia, el cumplimiento de los acuerdos de convivencia, la revisión anual de la norma y la actualización del documento.","r":"Rector","f":["PCU-FO-03","PGD-FO-02","PGD-FO-06","PGD-FO-09","PGD-FO-10"]},{"c":"PAC-PR-10","t":"Solicitud de recalificación de nivelación","o":"Establecer los pasos para la atención de las solicitudes de recalificación del proceso de nivelación realizado por los estudiantes al final del año académico.","a":"Comprende el proceso para realizar la solicitud de recalificación del proceso de nivelación para estudiantes que hayan perdido el año escolar por haber perdido la nivelación de una sola asignatura.","r":"Docentes, rector y coordinador","f":["PAC-FO-01","PAC-FO-17","PAC-FO-21","PCU-FO-01","PGD-FO-06","PGD-FO-08"]}]},{"n":"Convivencia","p":[{"c":"PAC-PR-06","t":"Seguimiento académico","o":"Establecer y aplicar el método de identificación y control de casos que requieren superación académica.","a":"Identificación y tratamiento de Casos con dificultades de formación.","r":"Docentes","f":["PAC-FO-03","PAC-FO-05","PAC-FO-06","PAC-FO-08","PAC-FO-09","PAC-FO-10","PAC-FO-11","PGC-FO-01"]}]}]},{"k":"apo","n":"De apoyo","g":[{"n":"Bienestar comunitario","p":[{"c":"PBE-PR-01","t":"Bienestar estudiantil","o":"Favorecer la participación y la toma de decisiones en la institución a través de diversas instancias y dentro de sus competencias y ámbitos de acción.","a":"El procedimiento aplica para la oferta de servicios educativos a estudiantes para mejorar el ambiente escolar, desarrollo de proyecto de vida y establecer una convivencia en armonía con el PEI.","r":"Docente Orientadora","f":["PBE-FO-01","PBE-FO-02","PBE-FO-03","PBE-FO-05","PBE-FO-06","PBE-FO-07","PBE-FO-08","PBE-FO-10","PBE-FO-13","PGC-FO-01"]},{"c":"PBE-PR-02","t":"Escuela de padres","o":"Favorecer la participación de los padres de familia y/o acudientes en los procesos de formación educativa de sus acudidos, en temas que favorecen el desarrollo integral y familiar, propendiendo por el perfil de padre de familia.","a":"El procedimiento aplica para la oferta de servicios educativos a padres de familia para mejorar el ambiente escolar, desarrollo de proyecto de vida y establecer una convivencia en armonía acorde con el PEI.","r":"Docente Orientadora","f":["PBE-FO-07","PGC-FO-01","PGD-FO-06"]}]},{"n":"Talento humano","p":[{"c":"PTH-PR-01","t":"Inducción y formación","o":"Garantizar la correcta inducción a las personas vinculadas al establecimiento educativo.","a":"Inducción y formación para los docentes y directivos docentes de la Institución.","r":"Coordinador- Rector","f":["PBE-FO-07","PGC-FO-01","PMT-FO-09","PTH-FO-02","PTH-FO-03"]},{"c":"PTH-PR-02","t":"Evaluación de desempeño","o":"Establecer el procedimiento de las evaluaciones de desempeño de directivos docentes y docentes.","a":"Directivos docentes y docentes que se rigen por el decreto 1278 del 2002.","r":"Rector","f":[]},{"c":"PTH-PR-03","t":"Clima laboral","o":"Garantizar buenas condiciones de trabajo y desarrollo profesional a las personas vinculadas al establecimiento educativo.","a":"Perfiles, capacitación y asignación académica.","r":"Rector-Coordinador","f":["PBE-FO-07","PGC-FO-01","PMT-FO-09","PTH-FO-02","PTH-FO-03"]}]},{"n":"Mantenimiento y compras","p":[{"c":"PCI-PR-01","t":"Compras"},{"c":"PCI-PR-02","t":"Mantenimiento"}]}]}],"car":{"est":{"resp":"Rector","alc":"Aplica para la gestión directiva y la gestión de calidad.","obj":["Mantener un alto índice de satisfacción del cliente.","Garantizar la mejora continua de los procesos."],"ind":"Satisfacción del cliente, cumplimiento del plan de mejoramiento y efectividad de la mejora continua.","ent":["Normatividad vigente","PEI institucional","Horizonte institucional","Plan estratégico","Autoevaluación institucional","Plan de mejoramiento institucional","Plan de estudios","Resultados de auditoría","Control de mejora continua"],"sal":["Horizonte institucional actualizado","Cronograma y calendario escolar","Plan de dirección del gobierno escolar","PEI y plan curricular actualizados anualmente","Plan estratégico coherente con el horizonte institucional","Políticas de información y comunicación","Plan de mejoramiento institucional y plan operativo anual","Plan de formación del personal"]},"mis":{"resp":"Coordinadores","alc":"Aplica para matrículas, diseño curricular y prestación del servicio educativo.","obj":["Contribuir a la formación integral de los estudiantes.","Garantizar el desarrollo del proyecto de vida."],"ind":"Retención de estudiantes, eficacia del plan de estudios, nivel de aprobación académica y efectividad de los correctivos pedagógicos.","ent":["Resultados de la autoevaluación institucional","Horizonte institucional","Plan estratégico","Plan de mejoramiento institucional","Plan operativo anual","Normatividad vigente"],"sal":["Plan de estudios coherente y actualizado","Asignación académica","Horarios de clase","Modelo pedagógico","Proyectos pedagógicos","Experiencias significativas","Boletines","Sistema de evaluación y promoción actualizado","Listas de estudiantes promovidos y reprobados","Actas de grado"]},"apo":{"resp":"Personal administrativo","alc":"Aplica para bienestar estudiantil, gestión del talento humano y gestión financiera.","obj":["Mantener personal competente para el SGC.","Cumplir la ejecución presupuestal."],"ind":"Atención y apoyo de casos especiales de estudiantes, eficacia de la capacitación y eficacia de la ejecución presupuestal.","ent":["Guía de inducción","Informes contables","Normatividad vigente","Necesidades de recursos","Necesidades de contratación","Resolución de matrículas de la Secretaría de Educación"],"sal":["Programa de capacitación en TIC","Sistema de comunicación interna","Programa para el uso de la infraestructura y los recursos","Programa de mantenimiento preventivo y correctivo de equipos","Página web","Indicadores del proceso","Información y documentación organizada"]}},"ind":[{"k":"est","p":"Direccionamiento estratégico","n":"Nivel de cumplimiento del plan de mejoramiento institucional","t":"Eficacia","f":"Metas cumplidas ÷ metas planeadas × 100","m":"90%","a":"70%","q":"Trimestral"},{"k":"est","p":"Comunicación","n":"Efectividad de la comunicación","t":"Efectividad","f":"% de satisfacción con la comunicación","m":"80%","a":"70%","q":"Trimestral"},{"k":"est","p":"Revisión del PEI","n":"Nivel de actualización del PEI","t":"Eficacia","f":"Actualizaciones realizadas ÷ actualizaciones planeadas × 100","m":"80%","a":"70%","q":"Semestral"},{"k":"est","p":"Gobierno escolar","n":"Gestión de las instancias del gobierno escolar","t":"Efectividad","f":"Indicadores ejecutados ÷ indicadores planeados × 100","m":"90%","a":"80%","q":"Semestral"},{"k":"est","p":"Elaboración y control de documentos","n":"Efectividad de las acciones de mejora continua","t":"Efectividad","f":"Documentos utilizados ÷ documentos del SGC × 100","m":"100%","a":"80%","q":"Semestral"},{"k":"est","p":"Control de registros","n":"Actualización permanente de los registros del SGC","t":"Eficacia","f":"Documentos actualizados ÷ documentos que requieren actualización × 100","m":"100%","a":"80%","q":"Semestral"},{"k":"est","p":"Auditoría interna","n":"Cumplimiento del programa de auditorías","t":"Eficacia","f":"Auditorías realizadas ÷ auditorías programadas × 100","m":"100%","a":"80%","q":"Anual"},{"k":"est","p":"Quejas, reclamos, sugerencias y felicitaciones","n":"Efectividad de la atención de las solicitudes","t":"Efectividad","f":"Solicitudes gestionadas ÷ solicitudes presentadas × 100","m":"90%","a":"80%","q":"Semestral"},{"k":"est","p":"Acciones preventivas, correctivas y de mejora","n":"Seguimiento a las acciones preventivas, correctivas y de mejora","t":"Eficacia","f":"Acciones ejecutadas ÷ acciones encontradas × 100","m":"90%","a":"80%","q":"Semestral"},{"k":"mis","p":"Matrícula","n":"Retención","t":"Efectividad","f":"Matrícula final ÷ matrícula inicial × 100","m":"90%","a":"85%","q":"Anual"},{"k":"mis","p":"Diseño curricular","n":"Eficacia del plan de estudios","t":"Eficacia","f":"Áreas cumplidas ÷ total de áreas × 100","m":"100%","a":"85%","q":"Anual"},{"k":"mis","p":"Observador","n":"Superación de situaciones de convivencia","t":"Eficacia","f":"Situaciones resueltas ÷ situaciones identificadas × 100","m":"90%","a":"80%","q":"Semestral"},{"k":"mis","p":"Gestión de proyectos","n":"Efectividad en el cumplimiento de los proyectos","t":"Efectividad","f":"Indicadores ejecutados ÷ indicadores proyectados × 100","m":"90%","a":"80%","q":"Anual"},{"k":"mis","p":"Inclusión","n":"Efectividad en las flexibilizaciones pedagógicas","t":"Eficacia","f":"Flexibilizaciones realizadas ÷ flexibilizaciones requeridas × 100","m":"100%","a":"90%","q":"Anual"},{"k":"mis","p":"Manual de convivencia","n":"Cumplimiento de las actualizaciones del manual de convivencia","t":"Efectividad","f":"Actualizaciones ÷ solicitudes × 100","m":"100%","a":"90%","q":"Anual"},{"k":"mis","p":"Seguimiento académico","n":"Nivel de aprobación académica","t":"Efectividad","f":"Estudiantes aprobados ÷ total de estudiantes × 100","m":"100%","a":"85%","q":"Bimestral"},{"k":"mis","p":"Seguimiento académico","n":"Efectividad en los correctivos pedagógicos","t":"Efectividad","f":"Correctivos cerrados ÷ correctivos aplicados × 100","m":"70%","a":"60%","q":"Bimestral"},{"k":"apo","p":"Bienestar estudiantil","n":"Atención y apoyo de casos especiales de estudiantes","t":"Eficacia","f":"Estudiantes atendidos ÷ estudiantes remitidos × 100","m":"100%","a":"90%","q":"Bimestral"},{"k":"apo","p":"Escuela de padres","n":"Eficacia de las acciones emprendidas","t":"Eficacia","f":"Actividades ejecutadas ÷ actividades planeadas × 100","m":"90%","a":"80%","q":"Semestral"},{"k":"apo","p":"Inducción y formación","n":"Eficacia de la inducción","t":"Eficacia","f":"Inducciones ejecutadas ÷ inducciones requeridas × 100","m":"100%","a":"90%","q":"Bimestral"},{"k":"apo","p":"Evaluación de desempeño","n":"Eficacia de la evaluación","t":"Eficacia","f":"Evaluaciones ejecutadas ÷ evaluaciones requeridas × 100","m":"100%","a":"90%","q":"Anual"},{"k":"apo","p":"Clima laboral","n":"Bienestar de la comunidad académica","t":"Efectividad","f":"Capacitaciones ejecutadas ÷ capacitaciones requeridas × 100","m":"90%","a":"89%","q":"Anual"},{"k":"apo","p":"Compras","n":"Eficiencia de la ejecución presupuestal","t":"Eficiencia","f":"Compras ejecutadas ÷ compras planeadas × 100","m":"100%","a":"90%","q":"Semestral"},{"k":"apo","p":"Mantenimiento","n":"Eficiencia de la ejecución presupuestal","t":"Eficiencia","f":"Mantenimientos ejecutados ÷ mantenimientos planeados × 100","m":"100%","a":"90%","q":"Semestral"}],"for":[{"n":"Gestión de calidad","f":[{"c":"PGC-FO-01","t":"Acción de mejora continua","u":"PGC-FO-01-accion-de-mejora-continua.docx"},{"c":"PGC-FO-02","t":"Seguimiento de acciones de mejora","u":"PGC-FO-02-seguimiento-de-acciones-de-mejora.docx"},{"c":"PGC-FO-03","t":"Gestión de documentos","u":"PGC-FO-03-gestion-de-documentos.docx"},{"c":"PGC-FO-04","t":"Acta de reunión de auditoría","u":"PGC-FO-04-acta-de-reunion-de-auditoria.docx"},{"c":"PGC-FO-05","t":"Informe de auditoría","u":"PGC-FO-05-informe-de-auditoria.docx"},{"c":"PGC-FO-06","t":"Lista de verificación","u":"PGC-FO-06-lista-de-verificacion.docx"},{"c":"PGC-FO-07","t":"Listado maestro de documentos internos","u":"PGC-FO-07-listado-maestro-de-documentos-internos.docx"},{"c":"PGC-FO-08","t":"Listado maestro de documentos externos","u":"PGC-FO-08-listado-maestro-de-documentos-externos.docx"},{"c":"PGC-FO-09","t":"Listado maestro de registros","u":"PGC-FO-09-listado-maestro-de-registros.docx"},{"c":"PGC-FO-10","t":"Plan de auditorías internas","u":"PGC-FO-10-plan-de-auditorias-internas.docx"},{"c":"PGC-FO-11","t":"Programa de auditorías internas","u":"PGC-FO-11-programa-de-auditorias-internas.docx"}]},{"n":"Gestión directiva","f":[{"c":"PGD-FO-01","t":"Acta de revisión por la dirección","u":"PGD-FO-01-acta-de-revision-por-la-direccion.docx"},{"c":"PGD-FO-02","t":"Oficios","u":"PGD-FO-02-oficios.docx"},{"c":"PGD-FO-03","t":"Encuesta de satisfacción","u":"PGD-FO-03-encuesta-de-satisfaccion.docx"},{"c":"PGD-FO-04","t":"Sugerencias, quejas y reclamos","u":"PGD-FO-04-sugerencias-quejas-y-reclamos.doc"},{"c":"PGD-FO-05","t":"Certificados y constancias","u":"PGD-FO-05-certificados-y-constancias.docx"},{"c":"PGD-FO-06","t":"Actas","u":"PGD-FO-06-actas.doc"},{"c":"PGD-FO-07","t":"Autoevaluación institucional","u":"PGD-FO-07-autoevaluacion-institucional.docx"},{"c":"PGD-FO-08","t":"Acta de consejo académico","u":"PGD-FO-08-acta-de-consejo-academico.docx"},{"c":"PGD-FO-09","t":"Consejo directivo","u":"PGD-FO-09-consejo-directivo.docx"},{"c":"PGD-FO-10","t":"Plan de mejoramiento institucional","u":"PGD-FO-10-plan-de-mejoramiento-institucional.docx"}]},{"n":"Matrícula","f":[{"c":"PMT-FO-01","t":"Ficha de matrícula","u":"PMT-FO-01-ficha-de-matricula.doc"},{"c":"PMT-FO-02","t":"Prematrícula","u":"PMT-FO-02-prematricula.xls"},{"c":"PMT-FO-03","t":"Listado por grados","u":"PMT-FO-03-listado-por-grados.docx"},{"c":"PMT-FO-04","t":"Renovación de matrícula","u":"PMT-FO-04-renovacion-de-matricula.doc"},{"c":"PMT-FO-05","t":"Retiro de estudiantes","u":"PMT-FO-05-retiro-de-estudiantes.xlsx"}]},{"n":"Gestión curricular","f":[{"c":"PCU-FO-01","t":"Planes de área","u":"PCU-FO-01-planes-de-area.docx"},{"c":"PCU-FO-02","t":"Calendario académico","u":"PCU-FO-02-calendario-academico.docx"},{"c":"PCU-FO-03","t":"Cronograma institucional","u":"PCU-FO-03-cronograma-institucional.docx"},{"c":"PCU-FO-04","t":"Horario de docentes","u":"PCU-FO-04-horario-de-docentes.xlsx"},{"c":"PCU-FO-05","t":"Horario de grupos","u":"PCU-FO-05-horario-de-grupos.xlsx"},{"c":"PCU-FO-06","t":"Horario general de clases","u":"PCU-FO-06-horario-general-de-clases.xls"},{"c":"PCU-FO-07","t":"Intensidad horaria","u":"PCU-FO-07-intensidad-horaria.docx"},{"c":"PCU-FO-08","t":"Responsabilidad académica","u":"PCU-FO-08-responsabilidad-academica.docx"},{"c":"PCU-FO-09","t":"Control de revisión, verificación y validación","u":"PCU-FO-09-control-de-revision-verificacion-y-validacion.docx"}]},{"n":"Académico y convivencia","f":[{"c":"PAC-FO-01","t":"Instrumento de mediación","u":"PAC-FO-01-instrumento-de-mediacion.doc"},{"c":"PAC-FO-02","t":"Autorización de salida pedagógica","u":"PAC-FO-02-autorizacion-de-salida-pedagogica.doc"},{"c":"PAC-FO-03","t":"Planilla de calificaciones","u":"PAC-FO-03-planilla-de-calificaciones.xls"},{"c":"PAC-FO-04","t":"Planilla de asistencia","u":"PAC-FO-04-planilla-de-asistencia.xls"},{"c":"PAC-FO-05","t":"Observador del estudiante","u":"PAC-FO-05-observador-del-estudiante.docx"},{"c":"PAC-FO-06","t":"Estudiantes promovidos","u":"PAC-FO-06-estudiantes-promovidos.xls"},{"c":"PAC-FO-07","t":"Matrícula condicional","u":"PAC-FO-07-matricula-condicional.xls"},{"c":"PAC-FO-08","t":"Listado de estudiantes no promovidos","u":"PAC-FO-08-listado-de-estudiantes-no-promovidos.docx"},{"c":"PAC-FO-09","t":"Informe de citación a padres","u":"PAC-FO-09-informe-de-citacion-a-padres.xls"},{"c":"PAC-FO-10","t":"Citación a padres","u":"PAC-FO-10-citacion-a-padres.xls"},{"c":"PAC-FO-11","t":"Compromiso de convivencia","u":"PAC-FO-11-compromiso-de-convivencia.doc"},{"c":"PAC-FO-12","t":"Salida de estudiantes de la institución","u":"PAC-FO-12-salida-de-estudiantes-de-la-institucion.xls"},{"c":"PAC-FO-13","t":"Planilla de calificaciones de preescolar","u":"PAC-FO-13-planilla-de-calificaciones-de-preescolar.docx"},{"c":"PAC-FO-14","t":"Gestión de proyectos","u":"PAC-FO-14-gestion-de-proyectos.docx"},{"c":"PAC-FO-17","t":"Actividad académica del estudiante","u":"PAC-FO-17-actividad-academica-del-estudiante.docx"},{"c":"PAC-FO-20","t":"Excusa de inasistencia"},{"c":"PAC-FO-21","t":"Carta de solicitud de recalificación de nivelación","u":"PAC-FO-21-carta-de-solicitud-de-recalificacion-de-nivelacion.docx"}]},{"n":"Bienestar comunitario","f":[{"c":"PBE-FO-01","t":"Remisión a orientación","u":"PBE-FO-01-remision-a-orientacion.docx"},{"c":"PBE-FO-02","t":"Informe de orientación y apoyo de psicología","u":"PBE-FO-02-informe-de-orientacion-y-apoyo-de-psicologia.docx"},{"c":"PBE-FO-03","t":"Citación a atención individual","u":"PBE-FO-03-citacion-a-atencion-individual.docx"},{"c":"PBE-FO-04","t":"Orden de fotocopiado","u":"PBE-FO-04-orden-de-fotocopiado.docx"},{"c":"PBE-FO-05","t":"Utilización de aulas, espacios e implementos","u":"PBE-FO-05-utilizacion-de-aulas-espacios-e-implementos.docx"},{"c":"PBE-FO-06","t":"Evaluación del servicio de cafetería","u":"PBE-FO-06-evaluacion-del-servicio-de-cafeteria.docx"},{"c":"PBE-FO-07","t":"Evaluación de actividades","u":"PBE-FO-07-evaluacion-de-actividades.docx"},{"c":"PBE-FO-08","t":"Seguimiento escolar","u":"PBE-FO-08-seguimiento-escolar.docx"},{"c":"PBE-FO-09","t":"Prestación del servicio social del estudiantado","u":"PBE-FO-09-prestacion-del-servicio-social-del-estudiantado.docx"},{"c":"PBE-FO-10","t":"Visita domiciliaria","u":"PBE-FO-10-visita-domiciliaria.docx"},{"c":"PBE-FO-11","t":"Remisión a servicios externos","u":"PBE-FO-11-remision-a-servicios-externos.docx"},{"c":"PBE-FO-12","t":"Permiso consensuado de atención individual","u":"PBE-FO-12-permiso-consensuado-de-atencion-individual.docx"}]},{"n":"Talento humano","f":[{"c":"PTH-FO-01","t":"Hoja de vida de docentes y administrativos","u":"PTH-FO-01-hoja-de-vida-de-docentes-y-administrativos.docx"},{"c":"PTH-FO-02","t":"Control de capacitación del personal","u":"PTH-FO-02-control-de-capacitacion-del-personal.docx"},{"c":"PTH-FO-03","t":"Inducción del personal de la institución","u":"PTH-FO-03-induccion-del-personal-de-la-institucion.docx"},{"c":"PTH-FO-04","t":"Solicitud de permiso de docentes","u":"PTH-FO-04-solicitud-de-permiso-de-docentes.docx"}]},{"n":"Mantenimiento y compras","f":[{"c":"PCI-FO-01","t":"Estudio y documentos previos","u":"PCI-FO-01-estudio-y-documentos-previos.xlsx"},{"c":"PCI-FO-02","t":"Invitación a presentar propuestas","u":"PCI-FO-02-invitacion-a-presentar-propuestas.xlsx"},{"c":"PCI-FO-03","t":"Certificado de disponibilidad presupuestal","u":"PCI-FO-03-certificado-de-disponibilidad-presupuestal.xlsx"},{"c":"PCI-FO-04","t":"Certificado de disponibilidad de tesorería","u":"PCI-FO-04-certificado-de-disponibilidad-de-tesoreria.xlsx"},{"c":"PCI-FO-05","t":"Informe de análisis y evaluación de la propuesta de menor cuantía","u":"PCI-FO-05-informe-de-analisis-y-evaluacion-de-la-propuesta-de-menor-cuantia.xlsx"},{"c":"PCI-FO-06","t":"Resolución de adjudicación de contratos","u":"PCI-FO-06-resolucion-de-adjudicacion-de-contratos.xlsx"},{"c":"PCI-FO-07","t":"Contrato","u":"PCI-FO-07-contrato.xlsx"},{"c":"PCI-FO-08","t":"Registro presupuestal","u":"PCI-FO-08-registro-presupuestal.xlsx"},{"c":"PCI-FO-09","t":"Designación de supervisor o interventor","u":"PCI-FO-09-designacion-de-supervisor-o-interventor.xlsx"},{"c":"PCI-FO-10","t":"Acta de iniciación del contrato","u":"PCI-FO-10-acta-de-iniciacion-del-contrato.xlsx"},{"c":"PCI-FO-11","t":"Informe de supervisión","u":"PCI-FO-11-informe-de-supervision.xlsx"},{"c":"PCI-FO-12","t":"Acta final del contrato","u":"PCI-FO-12-acta-final-del-contrato.xlsx"},{"c":"PCI-FO-13","t":"Acta de liquidación del contrato","u":"PCI-FO-13-acta-de-liquidacion-del-contrato.xlsx"},{"c":"PCI-FO-14","t":"Resolución de reconocimiento de obligaciones","u":"PCI-FO-14-resolucion-de-reconocimiento-de-obligaciones.xlsx"},{"c":"PCI-FO-15","t":"Comprobante de causación","u":"PCI-FO-15-comprobante-de-causacion.xlsx"},{"c":"PCI-FO-16","t":"Comprobante de egreso","u":"PCI-FO-16-comprobante-de-egreso.xlsx"},{"c":"PCI-FO-17","t":"Documento equivalente a la factura","u":"PCI-FO-17-documento-equivalente-a-la-factura.xlsx"},{"c":"PCI-FO-18","t":"Listado de proveedores","u":"PCI-FO-18-listado-de-proveedores.docx"}]}],"ruta":[{"a":"2019","e":"Capullo","o":"Concientizar a la comunidad educativa hacia una cultura de calidad.","m":"Evidenciar en el 100% de los procesos del SGC la cultura de calidad de la comunidad educativa."},{"a":"2020","e":"Crisálida","o":"Implementar los procesos del sistema de gestión de la calidad en la institución.","m":"Evidenciar en el 100% los procesos del sistema de gestión de calidad."},{"a":"2021","e":"Mariposa","o":"Consolidar la cultura de calidad institucional.","m":"Caracterización de la institución según los factores clave de éxito."}]};
+const COL = { est: ['var(--est)', 'var(--est2)'], mis: ['var(--mis)', 'var(--mis2)'], apo: ['var(--apo)', 'var(--apo2)'] };
+const NOM = { est: 'Estratégicos', mis: 'Misionales', apo: 'De apoyo' };
+const $ = id => document.getElementById(id);
+const e = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const st = k => 'style="--c:' + COL[k][0] + ';--c2:' + COL[k][1] + '"';
+const nomFo = {}; D.for.forEach(g => g.f.forEach(f => nomFo[f.c] = f.t));
+$('ruta').innerHTML = D.ruta.map(r => '<div class="tar"><div class="an">' + e(r.a) + '</div><div class="et">Año ' + e(r.e) + '</div><p>' + e(r.o) + '</p><small><b>Meta:</b> ' + e(r.m) + '</small></div>').join('');
+$('mapa').innerHTML = D.red.map(m => { const c = D.car[m.k];
+  return '<article class="macro" ' + st(m.k) + '><header><h3>' + e(m.n) + '</h3><span>Responsable: ' + e(c.resp) + '</span></header><div class="cuerpo">' +
+    m.g.map(g => '<div class="grupo"><h4>' + e(g.n) + '</h4>' + g.p.map(p => '<details><summary><span class="cod">' + e(p.c) + '</span><b>' + e(p.t) + '</b></summary><div class="det">' +
+      (p.o ? '<dl><dt>Objetivo</dt><dd>' + e(p.o) + '</dd><dt>Alcance</dt><dd>' + e(p.a) + '</dd><dt>Responsable</dt><dd>' + e(p.r) + '</dd>' + (p.f.length ? '<dt>Formatos que usa</dt><dd><div class="chips">' + p.f.map(f => '<span title="' + e(nomFo[f] || '') + '">' + e(f) + '</span>').join('') + '</div></dd>' : '') + '</dl>'
+           : '<p style="margin:8px 0 0">El documento de este procedimiento está en actualización.</p>') + '</div></details>').join('') + '</div>').join('') +
+    '<details class="car"><summary><b>Caracterización del proceso</b></summary><div class="det"><dl><dt>Alcance</dt><dd>' + e(c.alc) + '</dd><dt>Indicadores</dt><dd>' + e(c.ind) + '</dd></dl><div class="dos"><dl><dt>Entradas</dt><dd><ul>' + c.ent.map(x => '<li>' + e(x) + '</li>').join('') + '</ul></dd></dl><dl><dt>Salidas</dt><dd><ul>' + c.sal.map(x => '<li>' + e(x) + '</li>').join('') + '</ul></dd></dl></div></div></details></div></article>'; }).join('');
+let fil = '';
+function pintarInd() {
+  $('filtros').innerHTML = [['', 'Todos']].concat(Object.entries(NOM)).map(x => '<button type="button" data-k="' + x[0] + '" aria-pressed="' + (fil === x[0]) + '">' + e(x[1]) + '</button>').join('');
+  $('ind').innerHTML = D.ind.filter(i => !fil || i.k === fil).map(i => '<div class="tar" ' + st(i.k) + '><div class="pr">' + e(i.p) + '</div><h3>' + e(i.n) + '</h3><p class="fo">' + e(i.t) + ' · ' + e(i.f) + '</p><div class="me"><span><b>' + e(i.m) + '</b>meta</span><span><b>' + e(i.a) + '</b>mínimo aceptable</span><span>' + e(i.q) + '</span></div></div>').join('');
+}
+$('filtros').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { fil = b.dataset.k; pintarInd(); } });
+pintarInd();
+const LINEA = { 'PAC-FO-20': ['https://ie-luiscarlosgalan.github.io/excusas/', 'Trámite en línea'] };
+function pintarFor() {
+  const q = $('bus').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); let n = 0;
+  $('for').innerHTML = D.for.map(g => { const L = g.f.filter(f => !q || (f.c + ' ' + f.t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)); n += L.length;
+    return L.length ? '<div class="fgru"><h3>' + e(g.n) + '</h3><ul class="flis">' + L.map(f => '<li><span class="cod">' + e(f.c) + '</span><span>' + e(f.t) + '</span>' + (LINEA[f.c] ? '<a href="' + LINEA[f.c][0] + '" target="_blank" rel="noopener">' + LINEA[f.c][1] + ' ›</a>' : f.u ? '<a href="formatos/' + f.u + '" download>Descargar</a>' : '<em>En elaboración</em>') + '</li>').join('') + '</ul></div>' : ''; }).join('');
+  $('vacio').style.display = n ? 'none' : 'block';
+}
+$('bus').addEventListener('input', pintarFor); pintarFor();
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excusas de inasistencia</title>
+<meta name="theme-color" content="#0f1730">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f7;color:#1f2430;font-size:16px}
+header{background:#0f1730;color:#fff;padding:16px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+.aviso{background:#fff3c4;color:#5c4400;font-size:13px;padding:8px 16px;text-align:center}
+main{max-width:560px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:18px;margin:0 0 10px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #c9ced8;border-radius:8px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 16px;cursor:pointer;min-height:48px}
+.pri{background:#0f1730;color:#fff;width:100%}
+.sec{background:#e8eaf0;color:#0f1730}
+.ok{background:#2e9b52;color:#fff}
+.no{background:#d93025;color:#fff}
+.grande{display:block;width:100%;text-align:left;background:#fff;color:#0f1730;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-bottom:10px;padding:18px 16px;font-size:17px}
+.grande small{display:block;font-weight:400;color:#5b6272;font-size:13px;margin-top:3px}
+.fila{display:flex;gap:10px;margin-top:12px}
+.fila button{flex:1}
+canvas{width:100%;height:170px;border:2px dashed #9aa3b5;border-radius:10px;background:#fff;touch-action:none;display:block}
+.pista{font-size:13px;color:#5b6272;margin-top:4px}
+.err{color:#b3261e;font-size:14px;margin-top:10px;min-height:18px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pendiente{background:#fff3c4;color:#5c4400}
+.aprobada{background:#dff3e5;color:#17602f}
+.noaprobada{background:#fde7e5;color:#8c1d14}
+.dato{font-size:14px;margin:3px 0}
+.dato b{color:#444}
+.firma{max-width:220px;border:1px solid #ddd;border-radius:6px;margin-top:6px;background:#fff;display:block}
+.codigo{font-size:34px;font-weight:800;letter-spacing:2px;text-align:center;margin:10px 0;color:#0f1730}
+.volver{background:none;color:#0f1730;padding:8px 0;min-height:0;font-weight:600}
+.check{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.check input{width:22px;height:22px}
+.dos{display:flex;gap:10px}.dos>div{flex:1;min-width:0}
+.demo{background:#eef2ff;border-radius:8px;padding:8px 10px;font-size:13px;color:#2a3566;margin-top:12px}
+.wa{display:block;text-align:center;text-decoration:none;font-weight:600;background:#128c7e;color:#fff;border-radius:10px;padding:13px 16px;margin-top:12px}
+.vista{display:none}
+.vista.on{display:block}
+</style>
+</head>
+<body>
+<header><h1>Excusas de inasistencia</h1><p>Formato PAC-FO-20 · versión digital</p></header>
+<main>
+
+<section class="vista on" id="v-inicio">
+  <button class="grande" data-modo="fam" data-ir="acudiente">Soy padre, madre o acudiente<small>Presentar la excusa de un estudiante</small></button>
+  <button class="grande" data-modo="coord" data-ir="coord">Soy coordinador<small>Dar el visto bueno a las excusas</small></button>
+  <button class="grande" data-modo="doc" data-ir="doc">Soy docente<small>Ver las excusas aprobadas por curso</small></button>
+</section>
+
+<section class="vista" id="v-acudiente">
+  <div class="card">
+    <h2>Ingreso de padres y acudientes</h2>
+    <label for="l-cc">Usuario</label><input id="l-cc" inputmode="numeric" autocomplete="username">
+    <label for="l-clave">Contraseña</label><input id="l-clave" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <p class="pista">Son el mismo usuario y la misma contraseña de la plataforma del colegio. La contraseña distingue mayúsculas y minúsculas.</p>
+    <div class="err" id="l-err"></div>
+    <button class="pri" id="l-entrar">Entrar</button>
+  </div>
+</section>
+
+<section class="vista" id="v-menu">
+  <div class="card"><h2>Excusas</h2><p class="dato"><b>Ingresó como:</b> <span id="m-quien"></span></p></div>
+  <button class="grande" id="m-presentar">Presentar excusa<small>Llenar y firmar una excusa nueva</small></button>
+  <button class="grande" id="m-consultar">Consultar excusas<small>Ver las que ha presentado y si ya tienen visto bueno</small></button>
+  <button class="grande" id="m-eliminar">Eliminar excusa<small>Solo las que coordinación todavía no ha revisado</small></button>
+  <button class="sec" id="f-salir" style="width:100%">Salir</button>
+</section>
+
+<section class="vista" id="v-mias">
+  <button class="volver" data-ir="menu">‹ Volver</button>
+  <div id="f-excusas"></div>
+</section>
+
+<section class="vista" id="v-borrar">
+  <button class="volver" data-ir="menu">‹ Volver</button>
+  <div class="card"><h2>Eliminar excusa</h2><p class="dato">Solo aparecen las excusas que están pendientes de visto bueno. Las que coordinación ya revisó no se pueden eliminar.</p><div class="err" id="b-err"></div></div>
+  <div id="b-lista"></div>
+</section>
+
+<section class="vista" id="v-form">
+  <button class="volver" data-ir="menu">‹ Volver</button>
+  <div class="card">
+    <h2>Presentar excusa</h2>
+    <p class="dato"><b>Ingresó como:</b> <span id="a-quien"></span></p>
+    <label for="a-hijo">Estudiante</label>
+    <select id="a-hijo"></select>
+    <div class="dos">
+      <div><label for="a-desde">Fecha inicial</label><input id="a-desde" type="date"></div>
+      <div><label for="a-hi">Hora inicial</label><input id="a-hi" type="time"></div>
+    </div>
+    <div class="dos">
+      <div><label for="a-hasta">Fecha final</label><input id="a-hasta" type="date"></div>
+      <div><label for="a-hf">Hora final</label><input id="a-hf" type="time"></div>
+    </div>
+    <p class="pista" id="a-nota"></p>
+    <label for="a-motivo">Motivo de la ausencia</label><textarea id="a-motivo"></textarea>
+    <div class="check"><input type="checkbox" id="a-cert"><label for="a-cert" style="margin:0;font-weight:400">Anexa certificación médica</label></div>
+    <p class="pista">El estudiante se compromete a actualizarse en los temas estudiados y a presentar los trabajos y evaluaciones que se hayan efectuado durante su ausencia.</p>
+    <label for="a-firmante">Nombre completo de quien firma</label><input id="a-firmante" autocomplete="name">
+    <div class="pista"><span id="a-fnota"></span> <button class="volver" id="a-corregir" type="button">Corregir nombre</button></div>
+    <label>Firma</label>
+    <canvas id="lienzo" width="640" height="220"></canvas>
+    <div class="pista">Firme con el dedo dentro del recuadro. <button class="volver" id="borrar" type="button">Borrar firma</button></div>
+    <div class="err" id="a-err"></div>
+    <button class="pri" id="a-enviar">Enviar excusa</button>
+  </div>
+</section>
+
+<section class="vista" id="v-enviada">
+  <div class="card">
+    <h2>Excusa enviada</h2>
+    <p>Quedó pendiente del visto bueno de coordinación. La encuentra en "Consultar excusas" con este código:</p>
+    <div class="codigo" id="e-codigo"></div>
+    <p class="dato" id="e-det" style="text-align:center"></p>
+    <a class="wa" id="e-wa" target="_blank" rel="noopener" style="display:none">Avisar a coordinación por WhatsApp</a>
+    <p class="pista" id="e-wanota" style="display:none"><b>Falta un paso:</b> toque el botón verde y luego enviar en WhatsApp, para que coordinación se entere de inmediato.</p>
+    <p class="pista" id="e-fuera" style="display:none"><b>Su excusa quedó registrada.</b> Coordinación atiende de lunes a viernes, de 7:00 a. m. a 5:00 p. m., en días de clase (no en festivos ni en vacaciones). Para avisarle por WhatsApp, entre en ese horario a "Consultar excusas" y toque el botón verde.</p>
+    <button class="volver" id="e-sinwa" type="button" style="display:none">No tengo WhatsApp</button>
+    <div id="e-salidas">
+      <button class="pri" id="e-otra" style="margin-top:12px">Volver al menú</button>
+      <button class="sec" id="e-fin" style="width:100%;margin-top:10px">Salir</button>
+    </div>
+  </div>
+</section>
+
+<section class="vista" id="v-coord">
+  <button class="volver" data-ir="inicio">‹ Volver</button>
+  <div class="card" id="k-login">
+    <h2>Coordinación</h2>
+    <label for="k-clave">Clave</label><input id="k-clave" type="password" inputmode="numeric">
+    <div class="err" id="k-err"></div>
+    <button class="pri" id="k-entrar">Entrar</button>
+  </div>
+  <div id="k-lista"></div>
+</section>
+
+<section class="vista" id="v-doc">
+  <button class="volver" data-ir="inicio">‹ Volver</button>
+  <div class="card">
+    <h2>Excusas aprobadas</h2>
+    <label for="d-clave">Clave de docentes</label><input id="d-clave" type="password" inputmode="numeric">
+    <div class="err" id="d-err"></div>
+    <button class="pri" id="d-ver">Ver excusas</button>
+  </div>
+  <div class="card" id="d-filtro" style="display:none"><label for="d-grado" style="margin-top:0">Curso</label><select id="d-grado"><option value="">Todos los cursos</option></select></div>
+  <div id="d-lista"></div>
+</section>
+
+</main>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbwWT4jEPOJVsIZ9DoaroXYNREYALkSuGr5DQWTWcFyVDntZE2Va0GvmV7h9_XKwhFZb/exec';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(datos) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) });
+  if (!r.ok) throw new Error('sin respuesta');
+  return r.json();
+}
+function ir(v) { document.querySelectorAll('.vista').forEach(x => x.classList.toggle('on', x.id === 'v-' + v)); window.scrollTo(0, 0); if (v === 'form') ajustar(); }
+document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
+const fecha = t => t ? new Date(t).toLocaleString('es-CO', { timeZone: 'America/Bogota', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+const chip = e => '<span class="chip ' + e.replace(' ', '') + '">' + (e === 'aprobada' ? 'Aprobada por coordinación' : e === 'no aprobada' ? 'No aprobada' : 'Pendiente de visto bueno') + '</span>';
+
+/* Firma */
+const lz = $('lienzo'), cx = lz.getContext('2d'); let pintando = false, firmado = false;
+function ajustar() { cx.lineWidth = 3; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#0f1730'; }
+function pos(ev) { const r = lz.getBoundingClientRect(); return [(ev.clientX - r.left) * lz.width / r.width, (ev.clientY - r.top) * lz.height / r.height]; }
+lz.addEventListener('pointerdown', ev => { pintando = true; lz.setPointerCapture(ev.pointerId); const [x, y] = pos(ev); cx.beginPath(); cx.moveTo(x, y); ev.preventDefault(); });
+lz.addEventListener('pointermove', ev => { if (!pintando) return; const [x, y] = pos(ev); cx.lineTo(x, y); cx.stroke(); firmado = true; ev.preventDefault(); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(n => lz.addEventListener(n, () => { pintando = false; }));
+$('borrar').addEventListener('click', () => { cx.clearRect(0, 0, lz.width, lz.height); firmado = false; });
+
+/* Padres y acudientes */
+let ses = null;
+const tarjeta = e => '<div class="card"><p>' + chip(e.estado) + ' <b>' + esc(e.id) + '</b></p><p class="dato"><b>Estudiante:</b> ' + esc(e.estudiante) + ' · ' + esc(e.grado) + '</p><p class="dato"><b>Ausencia:</b> ' + esc(e.dias) + '</p><p class="dato"><b>Presentada:</b> ' + fecha(e.ts) + '</p>' + (e.decTs ? '<p class="dato"><b>Visto bueno:</b> ' + fecha(e.decTs) + '</p>' : '') + (e.nota ? '<p class="dato"><b>Nota:</b> ' + esc(e.nota) + '</p>' : '') + '</div>';
+function hoyBogota() { return new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10); }
+// Días sin atención de coordinación: festivos de Colombia y recesos estudiantiles del calendario académico 2027
+// de la Secretaría de Educación de Bucaramanga (Resolución 3218 de 2026). Actualizar cada año.
+const FESTIVOS = ['2026-12-08', '2026-12-25', '2027-01-01', '2027-01-11', '2027-03-22', '2027-03-25', '2027-03-26', '2027-05-10', '2027-05-31', '2027-06-07', '2027-07-05', '2027-07-20', '2027-08-16', '2027-10-18', '2027-11-01', '2027-11-15', '2027-12-08'];
+const RECESOS = [['2026-12-21', '2027-01-17'], ['2027-03-22', '2027-03-28'], ['2027-06-14', '2027-07-04'], ['2027-10-11', '2027-10-17'], ['2027-11-29', '2027-12-31']];
+function enHorario() {
+  const d = new Date(Date.now() - 5 * 3600000), dia = d.getUTCDay(), h = d.getUTCHours(), f = d.toISOString().slice(0, 10);
+  return dia >= 1 && dia <= 5 && h >= 7 && h < 17 && !FESTIVOS.includes(f) && !RECESOS.some(r => f >= r[0] && f <= r[1]);
+}
+const HORARIO = 'lunes a viernes, de 7:00 a. m. a 5:00 p. m., en días de clase';
+function h12(v) { const p = v.split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h === 12 && p[1] === '00' ? ' m.' : h < 12 ? ' a. m.' : ' p. m.'); }
+function horario() {
+  const h = ses && ses.hijos[+$('a-hijo').value];
+  if ($('a-hijo').value === '' || !h) { $('a-hi').value = ''; $('a-hf').value = ''; $('a-nota').textContent = ''; return; }
+  $('a-hi').value = h.hi; $('a-hf').value = h.hf;
+  $('a-nota').textContent = h.hi ? 'Las horas salen con el horario de clases del curso ' + h.curso + ' (' + h12(h.hi) + ' a ' + h12(h.hf) + '). Cámbielas si faltó solo una parte de la jornada.' : 'Escriba la hora en que empezó la ausencia y la hora en que terminó.';
+}
+$('a-hijo').addEventListener('change', horario);
+$('a-desde').addEventListener('change', () => { const d = $('a-desde').value; if (d && (!$('a-hasta').value || $('a-hasta').value < d)) $('a-hasta').value = d; $('a-hasta').min = d; });
+function bloquearNombre(si) {
+  $('a-firmante').value = ses.nombre || ''; $('a-firmante').readOnly = si; $('a-firmante').style.background = si ? '#f1f3f7' : '#fff';
+  $('a-corregir').style.display = si ? 'inline' : 'none';
+  $('a-fnota').textContent = si ? '' : 'Escríbalo una sola vez. El sistema lo recuerda para las próximas excusas.';
+}
+$('a-corregir').addEventListener('click', () => { bloquearNombre(false); $('a-firmante').focus(); });
+const BASE = location.origin + location.pathname;
+const waUrl = (num, texto) => 'https://wa.me/' + String(num || '').replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(texto);
+const numWa = n => String(n || '').replace(/[^0-9]/g, '');
+function textoAviso(id, estudiante, curso, dias, motivo, firmante) {
+  return 'Buen día. Presenté una excusa de inasistencia.\n\nCódigo: ' + id + '\nEstudiante: ' + estudiante + ' (curso ' + curso + ')\nAusencia: ' + dias + (motivo ? '\nMotivo: ' + motivo : '') + '\nPresentada por: ' + (firmante ? firmante + ' (' + ses.rol.toLowerCase() + ')' : ses.rol.toLowerCase()) + '\n\nQueda pendiente de visto bueno:\n' + BASE + '#coordinacion';
+}
+function avisoCoord(r, hijo, firmante, motivo) {
+  const num = !!numWa(r.wa), hay = num && enHorario();
+  $('e-wa').style.display = hay ? 'block' : 'none'; $('e-wanota').style.display = hay ? 'block' : 'none';
+  $('e-fuera').style.display = num && !hay ? 'block' : 'none';
+  $('e-sinwa').style.display = hay ? 'inline' : 'none'; $('e-salidas').style.display = hay ? 'none' : 'block';
+  if (hay) $('e-wa').href = waUrl(r.wa, textoAviso(r.id, hijo.nombre, hijo.curso, r.dias, motivo, firmante));
+}
+$('e-wa').addEventListener('click', () => { $('e-salidas').style.display = 'block'; $('e-sinwa').style.display = 'none'; });
+$('e-sinwa').addEventListener('click', () => { $('e-salidas').style.display = 'block'; $('e-sinwa').style.display = 'none'; });
+function quien() { return (ses.nombre ? ses.nombre + ' · ' : '') + ses.rol.toLowerCase() + ' · usuario ' + ses.usuario; }
+function pintarMenu() { $('m-quien').textContent = quien(); ir('menu'); }
+$('m-presentar').addEventListener('click', () => {
+  $('a-quien').textContent = quien();
+  bloquearNombre(!!ses.nombre);
+  $('a-hijo').innerHTML = (ses.hijos.length > 1 ? '<option value="">Seleccione…</option>' : '') + ses.hijos.map((h, i) => '<option value="' + i + '">' + esc(h.nombre) + ' · ' + esc(h.curso) + '</option>').join('');
+  $('a-desde').value = hoyBogota(); $('a-hasta').value = hoyBogota(); $('a-hasta').min = hoyBogota();
+  $('a-motivo').value = ''; $('a-cert').checked = false; $('a-err').textContent = '';
+  cx.clearRect(0, 0, lz.width, lz.height); firmado = false; horario();
+  ir('form');
+});
+$('m-consultar').addEventListener('click', () => {
+  $('f-excusas').innerHTML = '<div class="card"><h2>Mis excusas</h2><p class="dato">' + (ses.excusas.length ? 'Las que se han presentado con este usuario.' : 'Todavía no ha presentado excusas con este usuario.') + '</p></div>' + ses.excusas.map(e => { const t = tarjeta(e); if (e.estado !== 'pendiente' || !numWa(ses.wa)) return t; return t.replace(/<\/div>$/, enHorario() ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waUrl(ses.wa, textoAviso(e.id, e.estudiante, e.grado, e.dias, e.motivo, e.acudiente))) + '">Avisar a coordinación por WhatsApp</a></div>' : '<p class="pista">Para avisar a coordinación por WhatsApp, entre aquí de ' + HORARIO + '</p></div>'); }).join('');
+  ir('mias');
+});
+function pintarBorrar() {
+  const P = ses.excusas.filter(e => e.estado === 'pendiente');
+  $('b-lista').innerHTML = P.length ? P.map(e => tarjeta(e).replace(/<\/div>$/, '<div class="fila"><button class="no" data-borrar="' + esc(e.id) + '">Eliminar</button></div></div>')).join('') : '<div class="card"><p>No tiene excusas pendientes para eliminar.</p></div>';
+  $('b-lista').querySelectorAll('[data-borrar]').forEach(b => b.addEventListener('click', async () => {
+    if (!b.dataset.seguro) { b.dataset.seguro = '1'; b.textContent = 'Sí, eliminar ' + b.dataset.borrar; const c = document.createElement('button'); c.className = 'sec'; c.textContent = 'No'; c.addEventListener('click', pintarBorrar); b.parentNode.appendChild(c); return; }
+    b.disabled = true; b.textContent = 'Eliminando…'; $('b-err').textContent = '';
+    try { const r = await api({ accion: 'eliminar', usuario: ses.usuario, clave: ses.clave, id: b.dataset.borrar }); if (r.ok) ses.excusas = r.excusas; else $('b-err').textContent = r.error || 'No se pudo eliminar.'; }
+    catch (e) { $('b-err').textContent = 'No se pudo eliminar. Revise su conexión e intente de nuevo.'; }
+    pintarBorrar();
+  }));
+}
+$('m-eliminar').addEventListener('click', () => { $('b-err').textContent = ''; pintarBorrar(); ir('borrar'); });
+async function entrar() {
+  const r = await api({ accion: 'entrar', usuario: ses.usuario, clave: ses.clave });
+  if (r.ok) { ses.rol = r.rol; ses.nombre = r.nombre || ''; ses.hijos = r.hijos; ses.excusas = r.excusas || []; ses.wa = r.wa || ''; pintarMenu(); }
+  return r;
+}
+$('l-entrar').addEventListener('click', async () => {
+  const err = $('l-err'); err.textContent = '';
+  const usuario = $('l-cc').value.replace(/ /g, ''), clave = $('l-clave').value.trim();
+  if (!usuario || !clave) { err.textContent = 'Escriba el usuario y la contraseña.'; return; }
+  const b = $('l-entrar'); b.disabled = true; b.textContent = 'Entrando…';
+  ses = { usuario, clave };
+  try { const r = await entrar(); if (r.ok) { $('l-clave').value = ''; } else { ses = null; err.textContent = r.error || 'No se pudo entrar.'; } }
+  catch (e) { ses = null; err.textContent = 'No se pudo entrar. Revise su conexión e intente de nuevo.'; }
+  b.disabled = false; b.textContent = 'Entrar';
+});
+function salir() { ses = null; $('l-cc').value = ''; $('l-clave').value = ''; $('a-hijo').innerHTML = ''; $('a-firmante').value = ''; $('f-excusas').innerHTML = ''; $('b-lista').innerHTML = ''; aplicarModo(); }
+$('f-salir').addEventListener('click', salir);
+$('e-fin').addEventListener('click', salir);
+$('e-otra').addEventListener('click', async () => { try { const r = await entrar(); if (!r.ok) salir(); } catch (e) { salir(); } });
+$('a-enviar').addEventListener('click', async () => {
+  const err = $('a-err'); err.textContent = '';
+  if (!ses) { ir('acudiente'); return; }
+  const d = { accion: 'crear', usuario: ses.usuario, clave: ses.clave, hijo: $('a-hijo').value, desde: $('a-desde').value, hasta: $('a-hasta').value, horaIni: $('a-hi').value, horaFin: $('a-hf').value, motivo: $('a-motivo').value, cert: $('a-cert').checked, firmante: $('a-firmante').value };
+  if (d.hijo === '') { err.textContent = 'Seleccione el estudiante.'; return; }
+  if (!d.desde || !d.hasta) { err.textContent = 'Escoja la fecha inicial y la fecha final.'; return; }
+  if (d.hasta < d.desde) { err.textContent = 'La fecha final no puede ser anterior a la inicial.'; return; }
+  if (!d.horaIni || !d.horaFin) { err.textContent = 'Escriba la hora inicial y la hora final.'; return; }
+  if (d.desde === d.hasta && d.horaFin <= d.horaIni) { err.textContent = 'La hora final debe ser posterior a la inicial.'; return; }
+  if (!d.motivo.trim()) { err.textContent = 'Escriba el motivo de la ausencia.'; return; }
+  if (!d.firmante.trim()) { err.textContent = 'Escriba el nombre de quien firma.'; return; }
+  if (!firmado) { err.textContent = 'Falta la firma.'; return; }
+  d.firma = lz.toDataURL('image/png');
+  const b = $('a-enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const r = await api(d);
+    if (r.ok) { $('e-codigo').textContent = r.id; $('e-det').textContent = ses.hijos[+d.hijo].nombre + ' · ' + r.dias; avisoCoord(r, ses.hijos[+d.hijo], d.firmante.trim(), d.motivo.trim()); if ($('e-wa').style.display !== 'none') { try { if (window.open($('e-wa').href, '_blank')) { $('e-salidas').style.display = 'block'; $('e-sinwa').style.display = 'none'; } } catch (e) {} } cx.clearRect(0, 0, lz.width, lz.height); firmado = false; ir('enviada'); }
+    else err.textContent = r.error || 'No se pudo enviar.';
+  } catch (e) { err.textContent = 'No se pudo enviar. Revise su conexión e intente de nuevo.'; }
+  b.disabled = false; b.textContent = 'Enviar excusa';
+});
+
+/* Coordinación */
+let claveK = '';
+const diaBogota = t => t ? new Date(new Date(t).getTime() - 5 * 3600000).toISOString().slice(0, 10) : '';
+const waDocente = e => waUrl('', '✅ Excusa aprobada por coordinación\n\nEstudiante: ' + e.estudiante + ' (curso ' + e.grado + ')\nAusencia: ' + e.dias + '\nMotivo: ' + (e.motivo || '') + '\nCódigo: ' + e.id);
+function waResumen(L) {
+  const porCurso = {}; L.forEach(e => { (porCurso[e.grado] = porCurso[e.grado] || []).push(e); });
+  return waUrl('', '✅ Excusas aprobadas por coordinación hoy\n' + Object.keys(porCurso).map(c => '\nCurso ' + c + '\n' + porCurso[c].map(e => '• ' + e.estudiante + ': ' + e.dias + '. Motivo: ' + (e.motivo || '')).join('\n')).join('\n'));
+}
+function pintarK(L) {
+  $('k-login').style.display = 'none';
+  const orden = { pendiente: 0, aprobada: 1, 'no aprobada': 2 };
+  L = L.slice().sort((a, b) => orden[a.estado] - orden[b.estado]);
+  const pend = L.filter(e => e.estado === 'pendiente').length;
+  const hoy = L.filter(e => e.estado === 'aprobada' && diaBogota(e.decTs) === hoyBogota());
+  $('k-lista').innerHTML = '<div class="card"><h2>Excusas</h2><p class="dato">' + pend + ' pendiente(s) de visto bueno. ' + hoy.length + ' aprobada(s) hoy.</p>' + (hoy.length ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waResumen(hoy)) + '">Enviar resumen de hoy a docentes por WhatsApp</a>' : '') + '</div>' + L.map(e =>
+    '<div class="card"><p>' + chip(e.estado) + ' <b>' + esc(e.id) + '</b></p><p class="dato"><b>Estudiante:</b> ' + esc(e.estudiante) + ' · ' + esc(e.grado) + '</p><p class="dato"><b>Ausencia:</b> ' + esc(e.dias) + '</p><p class="dato"><b>Motivo:</b> ' + esc(e.motivo) + '</p><p class="dato"><b>Presentada por:</b> ' + esc(e.acudiente) + (e.rol ? ' (' + esc(e.rol.toLowerCase()) + ')' : '') + ' · usuario ' + esc(e.cc) + '</p><p class="dato"><b>Certificación médica:</b> ' + (e.cert ? 'Sí' : 'No') + '</p><p class="dato"><b>Presentada:</b> ' + fecha(e.ts) + '</p>' +
+    (e.firma ? '<p class="dato"><b>Firma:</b></p><img class="firma" alt="Firma" src="' + esc(e.firma) + '">' : '<p class="dato"><b>Firma:</b> (dato de ejemplo, sin firma)</p>') +
+    (e.estado === 'pendiente' ? '<div class="fila"><button class="ok" data-dec="1" data-id="' + esc(e.id) + '">Aprobar</button><button class="no" data-dec="0" data-id="' + esc(e.id) + '">No aprobar</button></div>' : '<p class="dato"><b>Decisión:</b> ' + fecha(e.decTs) + '</p>' + (e.estado === 'aprobada' ? '<a class="wa" target="_blank" rel="noopener" href="' + esc(waDocente(e)) + '">Avisar a docentes por WhatsApp</a>' : '')) + '</div>').join('');
+  $('k-lista').querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', async () => {
+    b.disabled = true;
+    try { const r = await api({ accion: 'decidir', clave: claveK, id: b.dataset.id, aprobar: b.dataset.dec === '1' }); if (r.ok) pintarK(r.excusas); } catch (e) { b.disabled = false; }
+  }));
+}
+$('k-entrar').addEventListener('click', async () => {
+  const err = $('k-err'); err.textContent = ''; claveK = $('k-clave').value.trim();
+  if (!claveK) { err.textContent = 'Escriba la clave.'; return; }
+  try { const r = await api({ accion: 'pendientes', clave: claveK }); if (r.ok) pintarK(r.excusas); else err.textContent = r.error; } catch (e) { err.textContent = 'No se pudo entrar. Intente de nuevo.'; }
+});
+
+/* Docentes */
+let listaD = [];
+function pintarD() {
+  const g = $('d-grado').value, L = listaD.filter(e => !g || e.grado === g);
+  $('d-lista').innerHTML = L.length ? L.map(e => '<div class="card"><p>' + chip('aprobada') + '</p><p class="dato"><b>Estudiante:</b> ' + esc(e.estudiante) + ' · ' + esc(e.grado) + '</p><p class="dato"><b>Ausencia excusada:</b> ' + esc(e.dias) + '</p><p class="dato"><b>Motivo:</b> ' + esc(e.motivo || '') + '</p><p class="dato"><b>Visto bueno:</b> ' + fecha(e.decTs) + '</p><p class="dato"><b>Código:</b> ' + esc(e.id) + '</p></div>').join('') : '<div class="card"><p>No hay excusas aprobadas' + (g ? ' para el curso ' + esc(g) : '') + '.</p></div>';
+}
+$('d-grado').addEventListener('change', pintarD);
+$('d-ver').addEventListener('click', async () => {
+  const err = $('d-err'); err.textContent = ''; $('d-lista').innerHTML = ''; $('d-filtro').style.display = 'none';
+  const clave = $('d-clave').value.trim();
+  if (!clave) { err.textContent = 'Escriba la clave.'; return; }
+  try {
+    const r = await api({ accion: 'docentes', clave });
+    if (!r.ok) { err.textContent = r.error; return; }
+    listaD = r.excusas;
+    $('d-grado').innerHTML = '<option value="">Todos los cursos</option>' + (r.cursos || []).map(c => '<option>' + esc(c) + '</option>').join('');
+    $('d-filtro').style.display = 'block';
+    pintarD();
+  } catch (e) { err.textContent = 'No se pudo consultar. Intente de nuevo.'; }
+});
+ajustar();
+
+/* Cada quien ve solo su entrada: padres en el enlace normal, coordinación con #coordinacion y docentes con #docentes. */
+function modo() { return location.hash === '#coordinacion' ? 'coord' : location.hash === '#docentes' ? 'doc' : 'fam'; }
+function aplicarModo() {
+  const m = modo();
+  document.querySelectorAll('#v-inicio [data-modo]').forEach(b => { b.style.display = b.dataset.modo === m ? '' : 'none'; });
+  ir(m === 'fam' ? 'acudiente' : m);
+}
+window.addEventListener('hashchange', aplicarModo);
+aplicarModo();
+</script>
+</body>
+</html>
