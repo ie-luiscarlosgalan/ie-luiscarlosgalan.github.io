@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carpetas del colegio · Docentes · I.E. Luis Carlos Galán Sarmiento</title>
+<link rel="icon" href="sixbox_carpetas.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#faf8f5;color:#1d1530}
+header{background:#b86e00;color:#fff;padding:22px 18px}
+header .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:14px}
+header img{width:54px;height:54px}
+header h1{margin:0;font-size:22px}
+header p{margin:3px 0 0;font-size:14px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:22px 18px 40px}
+.caja{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:20px}
+label{display:block;font-weight:600;margin-bottom:8px}
+.fila{display:flex;gap:10px}
+input{flex:1;min-width:0;font-size:20px;letter-spacing:4px;padding:12px 14px;border:1px solid #cdbfa8;border-radius:10px}
+button{font-size:17px;font-weight:600;background:#e08a00;color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#c62828;margin:10px 0 0;min-height:1.2em}
+.nota{color:#6b6375;font-size:14px;margin:14px 0 0}
+a.c{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #eadfce;border-left:6px solid #e08a00;border-radius:12px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:inherit}
+a.c:active{background:#fff6e8}
+a.c .ic{font-size:28px}
+a.c b{display:block;font-size:17px}
+a.c span{color:#6b6375;font-size:14px}
+a.c .fl{margin-left:auto;color:#b86e00;font-size:22px}
+.salir{background:none;color:#b86e00;padding:8px 0;font-size:15px}
+footer{text-align:center;font-size:14px;margin-top:24px}
+footer a{color:#b86e00}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="sixbox_carpetas.png" alt=""><div><h1>Carpetas del colegio</h1><p>Solo para docentes · I.E. Luis Carlos Galán Sarmiento</p></div></div></header>
+<main>
+  <form class="caja" id="f">
+    <label for="k">Clave de docentes</label>
+    <div class="fila"><input id="k" type="password" inputmode="numeric" autocomplete="off" required><button id="b">Entrar</button></div>
+    <p class="err" id="e"></p>
+    <p class="nota">Es la misma clave de docentes del asistente y de las excusas.</p>
+  </form>
+  <div id="l" hidden>
+    <div id="lista"></div>
+    <button class="salir" id="s" type="button">Salir</button>
+  </div>
+  <footer><a href="https://luiscarlosgalansarmientobga.edu.co/">Ir a la página del colegio</a></footer>
+</main>
+<script>
+const API = 'https://blissful-zinnia-109007.hostingersite.com/webhook/carpetas';
+const IC = ['📚', '🗂️', '🧩', '📋'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function mostrar(cs) {
+  $('lista').innerHTML = cs.map((c, i) => '<a class="c" href="' + esc(c.u) + '" target="_blank" rel="noopener"><span class="ic">' + (IC[i] || '📁') + '</span><div><b>' + esc(c.t) + '</b><span>' + esc(c.d) + '</span></div><span class="fl">›</span></a>').join('');
+  $('f').hidden = true; $('l').hidden = false;
+}
+async function entrar(clave, callado) {
+  $('b').disabled = true; $('e').textContent = callado ? '' : 'Revisando…';
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ clave }) });
+    const j = await r.json();
+    if (j.ok) { try { sessionStorage.setItem('kc', clave); } catch (e) {} $('e').textContent = ''; mostrar(j.carpetas); }
+    else { try { sessionStorage.removeItem('kc'); } catch (e) {} $('e').textContent = callado ? '' : (j.error || 'No se pudo entrar.'); }
+  } catch (e) { $('e').textContent = 'No hay conexión. Intente de nuevo.'; }
+  $('b').disabled = false;
+}
+$('f').addEventListener('submit', ev => { ev.preventDefault(); entrar($('k').value.trim()); });
+$('s').addEventListener('click', () => { try { sessionStorage.removeItem('kc'); } catch (e) {} $('lista').innerHTML = ''; $('k').value = ''; $('l').hidden = true; $('f').hidden = false; });
+try { const k = sessionStorage.getItem('kc'); if (k) entrar(k, true); } catch (e) {}
+</script>
+</body>
+</html>
