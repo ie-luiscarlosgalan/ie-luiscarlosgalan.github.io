@@ -23,8 +23,12 @@ header.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:320px
 .lema{display:inline-block;margin-top:22px;padding:7px 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-weight:600;letter-spacing:.05em;font-size:14px}
 nav.ir{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
 nav.ir .ancho{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
-nav.ir a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--gris);padding:7px 13px;border-radius:999px}
-nav.ir a:hover,nav.ir a:focus{background:var(--lila);color:var(--morado)}
+nav.ir a{--c:#5b2e91;--f:#efe7f8;flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;color:var(--c);background:var(--f);border:1.5px solid var(--c);padding:4px 14px 4px 4px;border-radius:999px;transition:background .2s,color .2s}
+nav.ir a i{width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none}
+nav.ir a svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav.ir a:hover,nav.ir a:focus,nav.ir a.on{background:var(--c);color:#fff}
+nav.ir a.on i,nav.ir a:hover i{background:rgba(255,255,255,.22)}
+@media(min-width:900px){nav.ir .ancho{flex-wrap:wrap;justify-content:center}}
 section{padding:46px 0 8px}
 .eti{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--morado);font-weight:700;margin:0 0 6px}
 h2{font-size:clamp(25px,4.6vw,34px);margin-bottom:10px}
@@ -126,7 +130,7 @@ footer b{color:#fff}
   </div>
 </header>
 <nav class="ir" aria-label="Secciones"><div class="ancho">
-  <a href="#horizonte">Horizonte</a><a href="#politica">Política y objetivos</a><a href="#procesos">Procesos</a><a href="#indicadores">Indicadores</a><a href="#formatos">Formatos</a><a href="#mejora">Mejora continua</a><a href="#normas">Marco normativo</a>
+  <a href="#horizonte" style="--c:#1e6fd9;--f:#e6f0fd"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></i>Horizonte</a><a href="#politica" style="--c:#2e9b52;--f:#e3f4e9"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></i>Política y objetivos</a><a href="#procesos" style="--c:#5b2e91;--f:#efe7f8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></svg></i>Procesos</a><a href="#indicadores" style="--c:#e07a00;--f:#fdf0df"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/></svg></i>Indicadores</a><a href="#formatos" style="--c:#00897b;--f:#dff3f1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></i>Formatos</a><a href="#mejora" style="--c:#d33a2c;--f:#fbe6e3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></i>Mejora continua</a><a href="#normas" style="--c:#3d5a6c;--f:#e4ebef"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 20h14M6 8h12"/><path d="M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/></svg></i>Marco normativo</a>
 </div></nav>
 
 <main>
@@ -301,6 +305,21 @@ function pintarFor() {
   $('vacio').style.display = n ? 'none' : 'block';
 }
 $('bus').addEventListener('input', pintarFor); pintarFor();
+</script>
+<script>
+/* Menú: marca la sección en la que va el lector. */
+(function () {
+  const L = [...document.querySelectorAll('nav.ir a')];
+  const S = L.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!S.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    L.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    const on = L.find(a => a.classList.contains('on'));
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  S.forEach(s => io.observe(s));
+})();
 </script>
 </body>
 </html>
